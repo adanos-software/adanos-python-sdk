@@ -54,7 +54,7 @@ print(direct["sentiment_label"])
 - Pull service-level market sentiment snapshots across every public namespace
 - Pull detailed ticker reports for a fixed lookback window
 - Search and compare tickers across datasets
-- Generate AI-written explanations for Reddit and News stock trends
+- Generate AI-written explanations for Reddit, X and News stock trends
 - Track Reddit crypto tokens via the same client
 - Use sync or async methods without changing the namespace structure
 
@@ -305,7 +305,7 @@ asyncio.run(main())
 
 ## Authentication and Configuration
 
-Get an API key at https://api.adanos.com/docs
+Create an account at https://adanos.com/register. The account page https://adanos.com/account creates the API key and shows it once.
 
 ```python
 from adanos import AdanosClient
@@ -336,7 +336,18 @@ with AdanosClient(api_key="sk_live_...") as client:
 
 - Most SDK methods return typed models from the generated OpenAPI client
 - `market_sentiment()` methods return the live JSON payload directly so the new endpoint family is available before the next full generated refresh
-- Documented API errors are returned as typed error models
+- Documented API errors are returned as typed error models, not raised. Check the result before you read its fields:
+
+```python
+from adanos import AdanosClient
+from adanos._generated.models import ErrorResponse
+
+result = AdanosClient(api_key="sk_live_...").reddit.stock("TSLA")
+if isinstance(result, ErrorResponse):
+    raise SystemExit(f"Adanos API error: {result.detail}")
+print(result.buzz_score)
+```
+
 - Undocumented statuses raise `UnexpectedStatus`
 - For long-lived processes, use `with`, `async with`, `close()`, or `aclose()` to release HTTP resources
 
