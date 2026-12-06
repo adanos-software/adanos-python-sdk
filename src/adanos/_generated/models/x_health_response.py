@@ -23,8 +23,8 @@ class XHealthResponse:
         status (str): Current health status (healthy/unhealthy)
         service (str): Service identifier
         version (str): Current API version
-        total_mentions (int): Total rows in x_mentions table (all time)
-        tickers_tracked (int): Number of distinct tickers with X mentions
+        total_mentions (int | None): Mentions observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
+        tickers_tracked (int | None): Distinct tickers observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
         scheduler (None | Unset | XSchedulerStatus): X Worker status (from worker_heartbeat table)
         error (None | str | Unset): Error message if unhealthy
     """
@@ -32,8 +32,8 @@ class XHealthResponse:
     status: str
     service: str
     version: str
-    total_mentions: int
-    tickers_tracked: int
+    total_mentions: int | None
+    tickers_tracked: int | None
     scheduler: None | Unset | XSchedulerStatus = UNSET
     error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

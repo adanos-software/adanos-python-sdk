@@ -4,7 +4,7 @@
 
 `adanos` is the public Python SDK for the [Adanos Market Sentiment API](https://api.adanos.com/docs).
 
-This SDK targets API `1.55.0`.
+This SDK targets API `1.57.0`.
 
 It gives you typed access to:
 - Reddit stock sentiment
@@ -47,6 +47,26 @@ print(tsla.buzz_score)
 print(explanation.explanation)
 print(direct["sentiment_label"])
 ```
+
+## Reddit subreddit history
+
+Each result represents one asset in one subreddit on one UTC day. Pass up to 25 comma-separated subreddit names. Use `limit` and `offset` to page through rows ordered by date, subreddit and asset. History before the first available UTC day returns HTTP 422.
+
+```python
+stocks = client.reddit.trending_subreddit_tickers(
+    from_="2026-12-05", to="2026-12-05", subreddits="wallstreetbets", limit=10,
+)
+tokens = client.crypto.trending_subreddit_tokens(
+    from_="2026-12-05", to="2026-12-05", subreddits="cryptocurrency", limit=10,
+)
+# Both calls also have _async variants.
+```
+
+## API 1.57.0 behavior
+
+API 1.57.0 reports Buzz independently of sentiment. Compare Buzz within the same API version. Stored daily values can still use the earlier formula. Trending without qualifying rows returns an empty list. A null sentiment score or share means the API has no rating for that result. News can also return null scores and labels for individual mentions. Health counters can be null. X exposes `unique_authors` on trending, detail and compare. Reddit Crypto market sentiment exposes `active_symbols`, equal to `active_tickers`.
+
+Search accepts 1 to 100 characters and matches single characters against exact symbols only. The maximum pagination offset is 2,147,483,647. Raw mentions return HTTP 404 for unsupported Reddit or X assets. For temporary lookup failures, handle HTTP 503. The generated detailed response exposes the HTTP status code. News and Polymarket Compare return a zero-activity row for an invalid entry and accept cashtags.
 
 ## What You Can Do
 
@@ -149,7 +169,7 @@ health = client.polymarket.health()
 
 Polymarket history starts on `2025-10-11`. Earlier requested windows return an availability error.
 
-Polymarket uses Instrument Graph keys in API `1.55.0`: stocks, ADRs, and share classes of one company share a key; ETFs keep their own keys. Use `BRK`, `BNY`, or `EWG`, and keep venue suffixes returned by Search, such as `SAP.DE`. Find replacement keys with Search. For example, `BK` is now `BNY` and `DAX` is `EWG`. Stock detail and raw mentions return `404` for unknown keys and `503` when identity lookup is unavailable. Share classes such as `BRK.B` or `BRK-B`, cashtags, and unknown suffixes return `422`. Compare keeps unknown keys as zero-activity rows without a company name and does not rewrite aliases. A `null` compare `buzz_score` means unavailable data, not zero; `trend_history` can be absent. Raw `strike_price` is `null` for company-value or reported-figure thresholds, such as market capitalization or capex.
+Polymarket uses Instrument Graph keys in API `1.55.0`: stocks, ADRs, and share classes of one company share a key; ETFs keep their own keys. Use `BRK`, `BNY`, or `EWG`, and keep venue suffixes returned by Search, such as `SAP.DE`. Find replacement keys with Search. For example, `BK` is now `BNY` and `DAX` is `EWG`. Stock detail and raw mentions return `404` for unknown keys and `503` when identity lookup is unavailable. On detail and raw mentions, share classes such as `BRK.B` or `BRK-B`, cashtags, and unknown suffixes return `422`. Compare normalizes cashtags and keeps unknown keys as zero-activity rows without a company name. A `null` compare `buzz_score` means unavailable data, not zero; `trend_history` can be absent. Raw `strike_price` is `null` for company-value or reported-figure thresholds, such as market capitalization or capex.
 
 Polymarket semantics:
 - `buzz_score` is activity-first and optimized for current market attention

@@ -31,8 +31,8 @@ class CryptoMarketSentimentResponse:
         positive_count (int): Positive mention count across the selected period
         negative_count (int): Negative mention count across the selected period
         neutral_count (int): Neutral mention count across the selected period
-        bullish_pct (int): Bullish mention percentage
-        bearish_pct (int): Bearish mention percentage
+        bullish_pct (int | None): Bullish mention percentage; null without a rated mention
+        bearish_pct (int | None): Bearish mention percentage; null without a rated mention
         trend (CryptoMarketSentimentResponseTrendType0 | None | Unset): Service-level activity trend over current 3 UTC
             days vs previous 3 UTC days using mentions, upvotes, and subreddit breadth
         sentiment_score (float | None | Unset): Service-wide average sentiment score across the selected period
@@ -41,6 +41,7 @@ class CryptoMarketSentimentResponse:
             reflects any platform availability clamp.
         drivers (list[CryptoMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-level
             reading
+        active_symbols (int | Unset): Active symbols in the window, equal to active_tickers
     """
 
     buzz_score: float
@@ -52,12 +53,13 @@ class CryptoMarketSentimentResponse:
     positive_count: int
     negative_count: int
     neutral_count: int
-    bullish_pct: int
-    bearish_pct: int
+    bullish_pct: int | None
+    bearish_pct: int | None
     trend: CryptoMarketSentimentResponseTrendType0 | None | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET
     drivers: list[CryptoMarketSentimentDriver] | Unset = UNSET
+    active_symbols: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -133,6 +135,9 @@ class CryptoMarketSentimentResponse:
             field_dict["trend_history"] = trend_history
         if drivers is not UNSET:
             field_dict["drivers"] = drivers
+
+        if self.active_symbols is not UNSET:
+            field_dict["active_symbols"] = self.active_symbols
 
         return field_dict
 
@@ -216,6 +221,7 @@ class CryptoMarketSentimentResponse:
             sentiment_score=sentiment_score,
             trend_history=trend_history,
             drivers=drivers,
+            active_symbols=d.pop("active_symbols", UNSET),
         )
 
         crypto_market_sentiment_response.additional_properties = d

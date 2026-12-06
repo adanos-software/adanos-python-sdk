@@ -22,6 +22,7 @@ from .crypto_search_summary import CryptoSearchSummary
 from .crypto_search_summary_trend_type_0 import CryptoSearchSummaryTrendType0
 from .crypto_stats_response import CryptoStatsResponse
 from .crypto_subreddit_count import CryptoSubredditCount
+from .crypto_subreddit_token_day import CryptoSubredditTokenDay
 from .crypto_token_sentiment import CryptoTokenSentiment
 from .crypto_token_sentiment_trend_type_0 import CryptoTokenSentimentTrendType0
 from .crypto_top_mention import CryptoTopMention
@@ -97,6 +98,7 @@ from .reddit_market_sentiment_response import RedditMarketSentimentResponse
 from .reddit_market_sentiment_response_trend_type_0 import RedditMarketSentimentResponseTrendType0
 from .reddit_raw_mention_item import RedditRawMentionItem
 from .reddit_raw_mentions_response import RedditRawMentionsResponse
+from .reddit_subreddit_ticker_day import RedditSubredditTickerDay
 from .root_health_response import RootHealthResponse
 from .root_health_response_services import RootHealthResponseServices
 from .root_health_response_services_additional_property import RootHealthResponseServicesAdditionalProperty
@@ -173,6 +175,7 @@ __all__ = (
     "CryptoSearchSummaryTrendType0",
     "CryptoStatsResponse",
     "CryptoSubredditCount",
+    "CryptoSubredditTokenDay",
     "CryptoTokenSentiment",
     "CryptoTokenSentimentTrendType0",
     "CryptoTopMention",
@@ -248,6 +251,7 @@ __all__ = (
     "RedditMarketSentimentResponseTrendType0",
     "RedditRawMentionItem",
     "RedditRawMentionsResponse",
+    "RedditSubredditTickerDay",
     "RootHealthResponse",
     "RootHealthResponseServices",
     "RootHealthResponseServicesAdditionalProperty",

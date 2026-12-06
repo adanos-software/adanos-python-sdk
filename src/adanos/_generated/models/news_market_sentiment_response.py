@@ -30,8 +30,8 @@ class NewsMarketSentimentResponse:
         positive_count (int): Positive news mention count
         negative_count (int): Negative news mention count
         neutral_count (int): Neutral news mention count
-        bullish_pct (int): Bullish news mention percentage
-        bearish_pct (int): Bearish news mention percentage
+        bullish_pct (int | None): Bullish news mention percentage; null without a rated mention
+        bearish_pct (int | None): Bearish news mention percentage; null without a rated mention
         trend (NewsMarketSentimentResponseTrendType0 | None | Unset): Service-level News activity trend over current 3
             UTC days vs previous 3 UTC days using mentions/articles and source breadth
         sentiment_score (float | None | Unset): Service-wide average news sentiment score
@@ -50,8 +50,8 @@ class NewsMarketSentimentResponse:
     positive_count: int
     negative_count: int
     neutral_count: int
-    bullish_pct: int
-    bearish_pct: int
+    bullish_pct: int | None
+    bearish_pct: int | None
     trend: NewsMarketSentimentResponseTrendType0 | None | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET

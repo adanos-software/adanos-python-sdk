@@ -25,9 +25,9 @@ class TrendingStock:
         mentions (int): Total number of mentions
         unique_posts (int): Number of unique posts
         subreddit_count (int): Number of subreddits with mentions
-        sentiment_score (float): Average sentiment score (-1 bearish to +1 bullish)
-        bullish_pct (int): Percentage of bullish mentions
-        bearish_pct (int): Percentage of bearish mentions
+        sentiment_score (float | None): Average sentiment score (-1 bearish to +1 bullish); null without a rated mention
+        bullish_pct (int | None): Percentage of bullish mentions; null without a rated mention
+        bearish_pct (int | None): Percentage of bearish mentions; null without a rated mention
         total_upvotes (int): Total upvotes across all mentions
         company_name (None | str | Unset): Company name from ticker_reference (null if not found)
         trend_history (list[float] | Unset): Daily buzz scores (oldest→newest). Length = max(days, 7). Values 0-100.
@@ -39,9 +39,9 @@ class TrendingStock:
     mentions: int
     unique_posts: int
     subreddit_count: int
-    sentiment_score: float
-    bullish_pct: int
-    bearish_pct: int
+    sentiment_score: float | None
+    bullish_pct: int | None
+    bearish_pct: int | None
     total_upvotes: int
     company_name: None | str | Unset = UNSET
     trend_history: list[float] | Unset = UNSET

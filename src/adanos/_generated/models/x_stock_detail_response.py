@@ -45,6 +45,7 @@ class XStockDetailResponse:
         daily_trend (list[XDailyTrendItem] | None | Unset): Daily trend data
             top_tweets (list[XTopTweet] | None | Unset): Top 10 tweets by engagement (likes + retweets)
             top_authors (list[XTopAuthor] | None | Unset): Top X authors in the selected period.
+        unique_authors (int | None | Unset): Distinct authors in the selected UTC period
     """
 
     ticker: str
@@ -65,6 +66,7 @@ class XStockDetailResponse:
     daily_trend: list[XDailyTrendItem] | None | Unset = UNSET
     top_tweets: list[XTopTweet] | None | Unset = UNSET
     top_authors: list[XTopAuthor] | None | Unset = UNSET
+    unique_authors: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -229,6 +231,9 @@ class XStockDetailResponse:
             field_dict["top_tweets"] = top_tweets
         if top_authors is not UNSET:
             field_dict["top_authors"] = top_authors
+        if self.unique_authors is not UNSET:
+            field_dict["unique_authors"] = self.unique_authors
+
         return field_dict
 
     @classmethod
@@ -456,6 +461,7 @@ class XStockDetailResponse:
             daily_trend=daily_trend,
             top_tweets=top_tweets,
             top_authors=top_authors,
+            unique_authors=d.pop("unique_authors", UNSET),
         )
 
         x_stock_detail_response.additional_properties = d

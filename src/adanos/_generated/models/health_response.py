@@ -23,8 +23,8 @@ class HealthResponse:
         status (str): Current health status
         service (None | str | Unset): Service identifier
         version (None | str | Unset): Service version
-        total_mentions (int | Unset): Total stock mentions in database Default: 0.
-        tickers_tracked (int | Unset): Number of unique tickers tracked Default: 0.
+        total_mentions (int | Unset | None): Mentions observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
+        tickers_tracked (int | Unset | None): Distinct tickers observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
         scheduler (None | SchedulerStatus | Unset): Scheduler status information
         error (None | str | Unset): Error message if unhealthy
     """
@@ -32,8 +32,8 @@ class HealthResponse:
     status: str
     service: None | str | Unset = UNSET
     version: None | str | Unset = UNSET
-    total_mentions: int | Unset = 0
-    tickers_tracked: int | Unset = 0
+    total_mentions: int | None | Unset = 0
+    tickers_tracked: int | None | Unset = 0
     scheduler: None | SchedulerStatus | Unset = UNSET
     error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

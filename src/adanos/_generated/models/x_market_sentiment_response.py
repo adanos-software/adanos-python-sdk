@@ -32,8 +32,8 @@ class XMarketSentimentResponse:
         positive_count (int): Positive tweet count across the selected period
         negative_count (int): Negative tweet count across the selected period
         neutral_count (int): Neutral tweet count across the selected period
-        bullish_pct (int): Bullish tweet percentage
-        bearish_pct (int): Bearish tweet percentage
+        bullish_pct (int | None): Bullish tweet percentage; null when there are no mentions
+        bearish_pct (int | None): Bearish tweet percentage; null when there are no mentions
         trend (None | Unset | XMarketSentimentResponseTrendType0): Service-level X activity trend over current 3 UTC
             days vs previous 3 UTC days using mentions, likes, and author breadth
         sentiment_score (float | None | Unset): Service-wide average tweet sentiment score
@@ -53,8 +53,8 @@ class XMarketSentimentResponse:
     positive_count: int
     negative_count: int
     neutral_count: int
-    bullish_pct: int
-    bearish_pct: int
+    bullish_pct: int | None
+    bearish_pct: int | None
     trend: None | Unset | XMarketSentimentResponseTrendType0 = UNSET
     sentiment_score: float | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET

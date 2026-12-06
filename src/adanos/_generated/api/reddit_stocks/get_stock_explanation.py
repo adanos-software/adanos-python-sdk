@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -11,6 +11,7 @@ from ...models.historical_limit_error import HistoricalLimitError
 from ...models.http_validation_error import HTTPValidationError
 from ...models.invalid_period_error import InvalidPeriodError
 from ...models.stock_explanation_response import StockExplanationResponse
+from ...models.unsupported_asset_error import UnsupportedAssetError
 from ...types import Response
 
 
@@ -36,6 +37,7 @@ def _parse_response(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
     | None
 ):
     if response.status_code == 200:
@@ -54,8 +56,10 @@ def _parse_response(
         return response_403
 
     if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
+        data = response.json() if response.content else {}
+        if isinstance(data.get("detail"), dict):
+            return UnsupportedAssetError.from_dict(data)
+        return None
 
     if response.status_code == 422:
 
@@ -88,8 +92,7 @@ def _parse_response(
         return response_429
 
     if response.status_code == 503:
-        response_503 = cast(Any, None)
-        return response_503
+        return ErrorResponse.from_dict(response.json()) if response.content else None
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -106,6 +109,7 @@ def _build_response(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -126,6 +130,7 @@ def sync_detailed(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
 ]:
     """Get AI explanation for trending stock
 
@@ -150,7 +155,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | StockExplanationResponse]
+        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | StockExplanationResponse | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -175,6 +180,7 @@ def sync(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
     | None
 ):
     """Get AI explanation for trending stock
@@ -220,6 +226,7 @@ async def asyncio_detailed(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
 ]:
     """Get AI explanation for trending stock
 
@@ -244,7 +251,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | StockExplanationResponse]
+        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | StockExplanationResponse | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -267,6 +274,7 @@ async def asyncio(
     | InvalidPeriodError
     | HistoricalLimitError
     | StockExplanationResponse
+    | UnsupportedAssetError
     | None
 ):
     """Get AI explanation for trending stock

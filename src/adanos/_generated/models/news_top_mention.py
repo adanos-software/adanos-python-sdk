@@ -15,15 +15,15 @@ class NewsTopMention:
 
     Attributes:
         text_snippet (str): Excerpt from the mention
-        sentiment_score (float): Sentiment score (-1 to +1)
-        sentiment_label (str): Sentiment label (positive/negative/neutral)
+        sentiment_score (float | None): Sentiment score (-1 to +1); null when the article names the company without assessing it
+        sentiment_label (str | None): Sentiment label (positive/negative/neutral); null when the article names the company without assessing it
         source (str): Source publication identifier
         created_utc (str): ISO timestamp of creation
     """
 
     text_snippet: str
-    sentiment_score: float
-    sentiment_label: str
+    sentiment_score: float | None
+    sentiment_label: str | None
     source: str
     created_utc: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

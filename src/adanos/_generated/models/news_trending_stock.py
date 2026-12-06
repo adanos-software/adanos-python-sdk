@@ -24,9 +24,9 @@ class NewsTrendingStock:
             upvote signal). rising: >1.10 (+10%), falling: <0.90 (-10%), stable: 0.90-1.10.
         mentions (int): Total number of mentions
         source_count (int): Number of distinct news sources with mentions
-        sentiment_score (float): Average sentiment score (-1 bearish to +1 bullish)
-        bullish_pct (int): Percentage of bullish mentions
-        bearish_pct (int): Percentage of bearish mentions
+        sentiment_score (float | None): Average sentiment score (-1 bearish to +1 bullish); null without a rated mention
+        bullish_pct (int | None): Percentage of bullish mentions; null without a rated mention
+        bearish_pct (int | None): Percentage of bearish mentions; null without a rated mention
         company_name (None | str | Unset): Company name from ticker_reference (null if not found)
         trend_history (list[float] | Unset): Daily buzz scores (oldest→newest). Length = max(days, 7). Values 0-100.
     """
@@ -36,9 +36,9 @@ class NewsTrendingStock:
     trend: NewsTrendingStockTrend
     mentions: int
     source_count: int
-    sentiment_score: float
-    bullish_pct: int
-    bearish_pct: int
+    sentiment_score: float | None
+    bullish_pct: int | None
+    bearish_pct: int | None
     company_name: None | str | Unset = UNSET
     trend_history: list[float] | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
