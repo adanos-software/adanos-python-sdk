@@ -7,6 +7,12 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-06
+
+- Add synchronous and asynchronous daily subreddit history for Reddit Stocks and Reddit Crypto.
+- Preserve nullable sentiment and health counters. Expose X `unique_authors` and the preferred Reddit Crypto `active_symbols` field.
+- Decode structured unsupported-asset and temporary lookup error responses.
+
 ## [2.8.1] - 2026-11-16
 
 ### Changed

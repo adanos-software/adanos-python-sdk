@@ -1,6 +1,6 @@
 """Adanos Market Sentiment API — Python SDK."""
 
-__version__ = "2.8.1"
+__version__ = "2.9.0"
 
 from ._wrapper import AdanosClient, StockSentimentClient
 
