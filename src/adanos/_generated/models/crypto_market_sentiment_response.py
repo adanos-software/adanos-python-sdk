@@ -27,7 +27,7 @@ class CryptoMarketSentimentResponse:
         unique_posts (int): Best-effort unique Reddit post count across the selected period
         subreddit_count (int): Distinct subreddits contributing in the selected period
         total_upvotes (int): Total upvotes across explicit mentions in the selected period
-        active_tickers (int): Number of crypto symbols with activity in the selected period
+        active_tickers (int): Deprecated alias of active_symbols. Both fields carry the same value.
         positive_count (int): Positive mention count across the selected period
         negative_count (int): Negative mention count across the selected period
         neutral_count (int): Neutral mention count across the selected period
@@ -41,7 +41,7 @@ class CryptoMarketSentimentResponse:
             reflects any platform availability clamp.
         drivers (list[CryptoMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-level
             reading
-        active_symbols (int | Unset): Active symbols in the window, equal to active_tickers
+        active_symbols (int | Unset): Number of crypto symbols with activity in the selected period
     """
 
     buzz_score: float
