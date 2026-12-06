@@ -1,5 +1,5 @@
 from http import HTTPStatus
-from typing import Any, cast
+from typing import Any
 from urllib.parse import quote
 
 import httpx
@@ -12,6 +12,7 @@ from ...models.http_validation_error import HTTPValidationError
 from ...models.invalid_period_error import InvalidPeriodError
 from ...models.rate_limit_error import RateLimitError
 from ...models.stock_explanation_response import StockExplanationResponse
+from ...models.unsupported_asset_error import UnsupportedAssetError
 from ...types import Response
 
 
@@ -32,7 +33,7 @@ def _get_kwargs(
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> (
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | None
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError | None
 ):
     if response.status_code == 200:
         response_200 = StockExplanationResponse.from_dict(response.json())
@@ -50,8 +51,10 @@ def _parse_response(
         return response_403
 
     if response.status_code == 404:
-        response_404 = cast(Any, None)
-        return response_404
+        data = response.json() if response.content else {}
+        if isinstance(data.get("detail"), dict):
+            return UnsupportedAssetError.from_dict(data)
+        return None
 
     if response.status_code == 422:
 
@@ -84,8 +87,7 @@ def _parse_response(
         return response_429
 
     if response.status_code == 503:
-        response_503 = cast(Any, None)
-        return response_503
+        return ErrorResponse.from_dict(response.json()) if response.content else None
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -96,7 +98,7 @@ def _parse_response(
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
 ) -> Response[
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError
 ]:
     return Response(
         status_code=HTTPStatus(response.status_code),
@@ -111,7 +113,7 @@ def sync_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError
 ]:
     """AI explanation
 
@@ -136,7 +138,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse]
+        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -155,7 +157,7 @@ def sync(
     *,
     client: AuthenticatedClient,
 ) -> (
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | None
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError | None
 ):
     """AI explanation
 
@@ -194,7 +196,7 @@ async def asyncio_detailed(
     *,
     client: AuthenticatedClient,
 ) -> Response[
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError
 ]:
     """AI explanation
 
@@ -219,7 +221,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse]
+        Response[Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -236,7 +238,7 @@ async def asyncio(
     *,
     client: AuthenticatedClient,
 ) -> (
-    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | None
+    Any | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | StockExplanationResponse | UnsupportedAssetError | None
 ):
     """AI explanation
 

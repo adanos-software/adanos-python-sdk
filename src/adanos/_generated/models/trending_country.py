@@ -23,9 +23,9 @@ class TrendingCountry:
         mentions (int): Total mentions
         unique_tickers (int): Number of unique tickers mentioned
         subreddit_count (int): Number of subreddits with mentions
-        sentiment_score (float): Weighted average sentiment (-1 bearish to +1 bullish)
-        bullish_pct (int): Percentage of bullish mentions
-        bearish_pct (int): Percentage of bearish mentions
+        sentiment_score (float | None): Weighted average sentiment (-1 bearish to +1 bullish); null without a rated mention
+        bullish_pct (int | None): Percentage of sentiment-labeled mentions that are bullish; null without a rated mention
+        bearish_pct (int | None): Percentage of sentiment-labeled mentions that are bearish; null without a rated mention
         total_upvotes (int): Total upvotes across all mentions
         top_tickers (list[str]): Top 5 tickers by mentions
         country (str): Country name
@@ -36,9 +36,9 @@ class TrendingCountry:
     mentions: int
     unique_tickers: int
     subreddit_count: int
-    sentiment_score: float
-    bullish_pct: int
-    bearish_pct: int
+    sentiment_score: float | None
+    bullish_pct: int | None
+    bearish_pct: int | None
     total_upvotes: int
     top_tickers: list[str]
     country: str

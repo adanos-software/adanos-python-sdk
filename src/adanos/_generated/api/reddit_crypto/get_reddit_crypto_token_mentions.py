@@ -12,6 +12,7 @@ from ...models.historical_limit_error import HistoricalLimitError
 from ...models.http_validation_error import HTTPValidationError
 from ...models.invalid_period_error import InvalidPeriodError
 from ...models.rate_limit_error import RateLimitError
+from ...models.unsupported_asset_error import UnsupportedAssetError
 from ...types import UNSET, Response, Unset
 
 
@@ -55,7 +56,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | None:
+) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | None:
     if response.status_code == 200:
         response_200 = CryptoRawMentionsResponse.from_dict(response.json())
 
@@ -70,6 +71,9 @@ def _parse_response(
         response_403 = HistoricalLimitError.from_dict(response.json())
 
         return response_403
+
+    if response.status_code == 404:
+        return UnsupportedAssetError.from_dict(response.json())
 
     if response.status_code == 422:
 
@@ -100,6 +104,9 @@ def _parse_response(
         response_429 = RateLimitError.from_dict(response.json())
 
         return response_429
+
+    if response.status_code == 503:
+        return ErrorResponse.from_dict(response.json()) if response.content else None
 
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
@@ -188,7 +195,7 @@ def sync(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | None:
+) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | None:
     """Raw Mentions
 
      Return stored raw Reddit mention rows for one crypto symbol.
@@ -301,7 +308,7 @@ async def asyncio(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | None:
+) -> CryptoRawMentionsResponse | ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | None:
     """Raw Mentions
 
      Return stored raw Reddit mention rows for one crypto symbol.

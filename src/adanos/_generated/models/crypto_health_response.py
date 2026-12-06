@@ -23,8 +23,8 @@ class CryptoHealthResponse:
         status (str):
         service (None | str | Unset):
         version (None | str | Unset):
-        total_mentions (int | Unset): Total rows in crypto_reddit_mentions Default: 0.
-        tokens_tracked (int | Unset): Distinct symbols with mentions Default: 0.
+        total_mentions (int | Unset | None): Mentions observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
+        tokens_tracked (int | Unset | None): Distinct symbols observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
         scheduler (CryptoSchedulerStatus | None | Unset):
         error (None | str | Unset):
     """
@@ -32,8 +32,8 @@ class CryptoHealthResponse:
     status: str
     service: None | str | Unset = UNSET
     version: None | str | Unset = UNSET
-    total_mentions: int | Unset = 0
-    tokens_tracked: int | Unset = 0
+    total_mentions: int | None | Unset = 0
+    tokens_tracked: int | None | Unset = 0
     scheduler: CryptoSchedulerStatus | None | Unset = UNSET
     error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

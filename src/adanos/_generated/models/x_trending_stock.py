@@ -38,6 +38,7 @@ class XTrendingStock:
             trend_history (list[float] | Unset): Daily buzz scores (oldest→newest). Length follows the resolved period, with
                 a minimum of 7 values. For live windows, the final value is the current live buzz_score; closed historical
                 windows end at `to`.
+        unique_authors (int | None | Unset): Distinct authors in the selected UTC period
     """
 
     ticker: str
@@ -51,6 +52,7 @@ class XTrendingStock:
     total_upvotes: int | None | Unset = UNSET
     unique_tweets: int | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET
+    unique_authors: int | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -127,6 +129,9 @@ class XTrendingStock:
             field_dict["unique_tweets"] = unique_tweets
         if trend_history is not UNSET:
             field_dict["trend_history"] = trend_history
+
+        if self.unique_authors is not UNSET:
+            field_dict["unique_authors"] = self.unique_authors
 
         return field_dict
 
@@ -214,6 +219,7 @@ class XTrendingStock:
             total_upvotes=total_upvotes,
             unique_tweets=unique_tweets,
             trend_history=trend_history,
+            unique_authors=d.pop("unique_authors", UNSET),
         )
 
         x_trending_stock.additional_properties = d

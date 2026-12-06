@@ -23,9 +23,9 @@ class NewsTrendingSector:
         mentions (int): Total mentions
         unique_tickers (int): Number of unique tickers mentioned
         source_count (int): Number of distinct news sources with mentions
-        sentiment_score (float): Weighted average sentiment (-1 bearish to +1 bullish)
-        bullish_pct (int): Percentage of bullish mentions
-        bearish_pct (int): Percentage of bearish mentions
+        sentiment_score (float | None): Weighted average sentiment (-1 bearish to +1 bullish); null without a rated mention
+        bullish_pct (int | None): Percentage of bullish mentions; null without a rated mention
+        bearish_pct (int | None): Percentage of bearish mentions; null without a rated mention
         top_tickers (list[str]): Top 5 tickers by mentions
         sector (str): Industry sector name
     """
@@ -35,9 +35,9 @@ class NewsTrendingSector:
     mentions: int
     unique_tickers: int
     source_count: int
-    sentiment_score: float
-    bullish_pct: int
-    bearish_pct: int
+    sentiment_score: float | None
+    bullish_pct: int | None
+    bearish_pct: int | None
     top_tickers: list[str]
     sector: str
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

@@ -1749,6 +1749,7 @@ CRYPTO_MARKET_SENTIMENT = {
     "unique_posts": 1184,
     "subreddit_count": 37,
     "total_upvotes": 41290,
+    "active_symbols": 89,
     "active_tickers": 89,
     "sentiment_score": 0.117,
     "positive_count": 2101,
@@ -1804,6 +1805,9 @@ class TestCryptoNamespace:
         result = client.crypto.market_sentiment(days=4)
         assert route.called
         assert request_params(route)["days"] == "4"
+        assert result.active_symbols == 89
+        assert result.active_tickers == result.active_symbols
+        assert result.to_dict() == CRYPTO_MARKET_SENTIMENT
         assert result.drivers[0].symbol == "BTC"
 
     @respx.mock

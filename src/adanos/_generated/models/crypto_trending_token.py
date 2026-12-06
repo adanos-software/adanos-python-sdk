@@ -23,9 +23,9 @@ class CryptoTrendingToken:
         mentions (int): Explicit mention count
         unique_posts (int): Unique Reddit post count
         subreddit_count (int): Unique subreddit count
-        sentiment_score (float): Average sentiment score
-        bullish_pct (int): Bullish mention percentage
-        bearish_pct (int): Bearish mention percentage
+        sentiment_score (float | None): Average sentiment score; null without a rated mention
+        bullish_pct (int | None): Bullish mention percentage; null without a rated mention
+        bearish_pct (int | None): Bearish mention percentage; null without a rated mention
         total_upvotes (int): Total upvotes from explicit mentions
         name (None | str | Unset): Token name
         trend_history (list[float] | Unset): Daily buzz scores (oldest to newest), length max(days, 7).
@@ -37,9 +37,9 @@ class CryptoTrendingToken:
     mentions: int
     unique_posts: int
     subreddit_count: int
-    sentiment_score: float
-    bullish_pct: int
-    bearish_pct: int
+    sentiment_score: float | None
+    bullish_pct: int | None
+    bearish_pct: int | None
     total_upvotes: int
     name: None | str | Unset = UNSET
     trend_history: list[float] | Unset = UNSET

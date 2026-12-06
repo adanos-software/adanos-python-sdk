@@ -91,6 +91,48 @@ class _RedditNamespace:
             client=self._client, **_period_kwargs(days, from_, to), limit=limit, offset=offset, type_=_resolve_reddit_type(type),
         )
 
+    def trending_subreddit_tickers(
+        self,
+        *,
+        days: Optional[int] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+        subreddits: Optional[str] = None,
+    ) -> Any:
+        """Get daily Reddit stock mentions by subreddit and UTC date."""
+        from ._generated.api.reddit_stocks import get_trending_subreddit_tickers
+
+        return get_trending_subreddit_tickers.sync(
+            client=self._client,
+            **_period_kwargs(days, from_, to),
+            limit=limit,
+            offset=offset,
+            subreddits=subreddits if subreddits is not None else UNSET,
+        )
+
+    async def trending_subreddit_tickers_async(
+        self,
+        *,
+        days: Optional[int] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+        subreddits: Optional[str] = None,
+    ) -> Any:
+        """Get daily Reddit stock mentions by subreddit and UTC date."""
+        from ._generated.api.reddit_stocks import get_trending_subreddit_tickers
+
+        return await get_trending_subreddit_tickers.asyncio(
+            client=self._client,
+            **_period_kwargs(days, from_, to),
+            limit=limit,
+            offset=offset,
+            subreddits=subreddits if subreddits is not None else UNSET,
+        )
+
     def trending_sectors(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None, limit: int = 20, offset: int = 0) -> Any:
         """Get trending sectors on Reddit."""
         from ._generated.api.reddit_stocks import get_trending_sectors
@@ -928,6 +970,48 @@ class _RedditCryptoNamespace:
             **_period_kwargs(days, from_, to),
             limit=limit,
             offset=offset,
+        )
+
+    def trending_subreddit_tokens(
+        self,
+        *,
+        days: Optional[int] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+        subreddits: Optional[str] = None,
+    ) -> Any:
+        """Get daily Reddit token mentions by subreddit and UTC date."""
+        from ._generated.api.reddit_crypto import get_reddit_crypto_trending_subreddit_tokens
+
+        return get_reddit_crypto_trending_subreddit_tokens.sync(
+            client=self._client,
+            **_period_kwargs(days, from_, to),
+            limit=limit,
+            offset=offset,
+            subreddits=subreddits if subreddits is not None else UNSET,
+        )
+
+    async def trending_subreddit_tokens_async(
+        self,
+        *,
+        days: Optional[int] = None,
+        from_: Optional[str] = None,
+        to: Optional[str] = None,
+        limit: int = 100,
+        offset: int = 0,
+        subreddits: Optional[str] = None,
+    ) -> Any:
+        """Get daily Reddit token mentions by subreddit and UTC date."""
+        from ._generated.api.reddit_crypto import get_reddit_crypto_trending_subreddit_tokens
+
+        return await get_reddit_crypto_trending_subreddit_tokens.asyncio(
+            client=self._client,
+            **_period_kwargs(days, from_, to),
+            limit=limit,
+            offset=offset,
+            subreddits=subreddits if subreddits is not None else UNSET,
         )
 
     def token(self, symbol: str, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:

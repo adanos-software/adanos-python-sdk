@@ -23,8 +23,8 @@ class PolymarketHealthResponse:
         status (str): Current health status
         service (str): Service identifier
         version (str): API version
-        total_mentions (int): Total rows in polymarket_mentions
-        tickers_tracked (int): Distinct tracked tickers
+        total_mentions (int | None): Mentions observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
+        tickers_tracked (int | None): Distinct tickers observed in the most recent scrape cycle. Null when the counters cannot be read; see scheduler.note.
         scheduler (None | PolymarketSchedulerStatus | Unset): Polymarket worker status
         error (None | str | Unset): Error message when unhealthy
     """
@@ -32,8 +32,8 @@ class PolymarketHealthResponse:
     status: str
     service: str
     version: str
-    total_mentions: int
-    tickers_tracked: int
+    total_mentions: int | None
+    tickers_tracked: int | None
     scheduler: None | PolymarketSchedulerStatus | Unset = UNSET
     error: None | str | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

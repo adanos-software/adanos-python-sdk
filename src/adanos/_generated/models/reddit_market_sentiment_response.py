@@ -31,8 +31,8 @@ class RedditMarketSentimentResponse:
         positive_count (int): Positive mention count across all qualifying mentions in the selected period
         negative_count (int): Negative mention count across all qualifying mentions in the selected period
         neutral_count (int): Neutral mention count across all qualifying mentions in the selected period
-        bullish_pct (int): Bullish mention percentage
-        bearish_pct (int): Bearish mention percentage
+        bullish_pct (int | None): Bullish mention percentage; null without a rated mention
+        bearish_pct (int | None): Bearish mention percentage; null without a rated mention
         trend (None | RedditMarketSentimentResponseTrendType0 | Unset): Service-level Reddit activity trend over current
             3 UTC days vs previous 3 UTC days using mentions, upvotes, and subreddit breadth
         sentiment_score (float | None | Unset): Service-wide average sentiment score across all qualifying mentions in
@@ -53,8 +53,8 @@ class RedditMarketSentimentResponse:
     positive_count: int
     negative_count: int
     neutral_count: int
-    bullish_pct: int
-    bearish_pct: int
+    bullish_pct: int | None
+    bearish_pct: int | None
     trend: None | RedditMarketSentimentResponseTrendType0 | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET

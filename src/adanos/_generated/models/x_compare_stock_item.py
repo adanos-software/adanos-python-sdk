@@ -31,6 +31,7 @@ class XCompareStockItem:
         trend_history (list[float] | Unset): Daily buzz history (oldest to newest). Length = max(days, 7) when data
             exists. Earlier values represent completed UTC calendar days; the final value is today's current live
             buzz_score. Empty when no qualifying data exists.
+        unique_authors (int | Unset): Distinct authors in the selected UTC period
     """
 
     ticker: str
@@ -44,6 +45,7 @@ class XCompareStockItem:
     bullish_pct: int | None | Unset = UNSET
     bearish_pct: int | None | Unset = UNSET
     trend_history: list[float] | Unset = UNSET
+    unique_authors: int | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
@@ -116,6 +118,9 @@ class XCompareStockItem:
             field_dict["bearish_pct"] = bearish_pct
         if trend_history is not UNSET:
             field_dict["trend_history"] = trend_history
+
+        if self.unique_authors is not UNSET:
+            field_dict["unique_authors"] = self.unique_authors
 
         return field_dict
 
@@ -199,6 +204,7 @@ class XCompareStockItem:
             bullish_pct=bullish_pct,
             bearish_pct=bearish_pct,
             trend_history=trend_history,
+            unique_authors=d.pop("unique_authors", UNSET),
         )
 
         x_compare_stock_item.additional_properties = d
