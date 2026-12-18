@@ -14,12 +14,10 @@ T = TypeVar("T", bound="XTrendingStock")
 
 @_attrs_define
 class XTrendingStock:
-    """Trending stock on X/Twitter - unified format matching Reddit API structure.
+    """Trending stock on X/Twitter, in the same format as the Reddit API.
 
-    V5.5: Uses real tweet data from x_mentions (collected via twscrape).
-    Author diversity now prefers HHI-based effective authors from
-    author_distribution and falls back to scaled unique_authors only when the
-    full distribution is unavailable.
+    Metrics come from tweets and replies that mention the ticker. Author
+    diversity rewards discussion spread across many accounts.
 
         Attributes:
             ticker (str): Stock ticker symbol
