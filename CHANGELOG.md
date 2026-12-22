@@ -7,6 +7,8 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+- Align the `XTrendingStock` docstring with the API description.
+
 ## [2.9.0] - 2026-12-06
 
 - Add synchronous and asynchronous daily subreddit history for Reddit Stocks and Reddit Crypto.
