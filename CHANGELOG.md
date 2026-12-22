@@ -7,6 +7,11 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-22
+
+- Expose `type` on News and Polymarket stock detail in both sync and async clients.
+- Cover country-qualified listings and canonical ticker responses on API 1.58.2.
+- Decode plan-required errors on raw mentions, News explanation errors, and Reddit Crypto search unavailability.
 - Align the `XTrendingStock` docstring with the API description.
 
 ## [2.9.0] - 2026-12-06

@@ -7,11 +7,14 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.historical_limit_error import HistoricalLimitError
 from ...models.http_validation_error import HTTPValidationError
 from ...models.invalid_period_error import InvalidPeriodError
 from ...models.news_raw_mentions_response import NewsRawMentionsResponse
 from ...models.rate_limit_error import RateLimitError
+from ...models.professional_account_required_error import (
+    MentionsForbiddenError,
+    parse_mentions_forbidden,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -52,7 +55,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
     if response.status_code == 200:
         response_200 = NewsRawMentionsResponse.from_dict(response.json())
 
@@ -64,9 +67,7 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = HistoricalLimitError.from_dict(response.json())
-
-        return response_403
+        return parse_mentions_forbidden(response.json())
 
     if response.status_code == 422:
 
@@ -106,7 +107,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -124,7 +125,7 @@ def sync_detailed(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -150,7 +151,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]
     """
 
     kwargs = _get_kwargs(
@@ -178,7 +179,7 @@ def sync(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -204,7 +205,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError
     """
 
     return sync_detailed(
@@ -227,7 +228,7 @@ async def asyncio_detailed(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -253,7 +254,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]
     """
 
     kwargs = _get_kwargs(
@@ -279,7 +280,7 @@ async def asyncio(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -305,7 +306,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | NewsRawMentionsResponse | RateLimitError
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError
     """
 
     return (

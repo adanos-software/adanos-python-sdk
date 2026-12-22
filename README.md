@@ -4,7 +4,7 @@
 
 `adanos` is the public Python SDK for the [Adanos Market Sentiment API](https://api.adanos.com/docs).
 
-This SDK targets API `1.57.0`.
+This SDK supports API `1.58.2`.
 
 It gives you typed access to:
 - Reddit stock sentiment
@@ -61,6 +61,10 @@ tokens = client.crypto.trending_subreddit_tokens(
 )
 # Both calls also have _async variants.
 ```
+
+## API 1.58.2 compatibility
+
+News and Polymarket accept country-qualified listing symbols such as `SAP.DE` on detail, compare, and search. Use the canonical key in the response's `ticker` field for follow-up requests. Stock detail also returns `type` (`stock` or `etf`). Find replacement keys for retired suffixes with search. See the [country suffix list](https://adanos.com/ticker-database/country-suffixes/).
 
 ## API 1.57.0 behavior
 

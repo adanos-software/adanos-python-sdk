@@ -442,6 +442,12 @@ class NewsStockSentiment:
         return news_stock_sentiment
 
     @property
+    def type(self) -> str | None:
+        """Return the asset type when the API includes it."""
+        value = self.additional_properties.get("type")
+        return value if isinstance(value, str) else None
+
+    @property
     def additional_keys(self) -> list[str]:
         return list(self.additional_properties.keys())
 

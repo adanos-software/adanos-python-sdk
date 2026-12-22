@@ -7,12 +7,15 @@ import httpx
 from ... import errors
 from ...client import AuthenticatedClient, Client
 from ...models.error_response import ErrorResponse
-from ...models.historical_limit_error import HistoricalLimitError
 from ...models.http_validation_error import HTTPValidationError
 from ...models.invalid_period_error import InvalidPeriodError
 from ...models.rate_limit_error import RateLimitError
 from ...models.reddit_raw_mentions_response import RedditRawMentionsResponse
 from ...models.unsupported_asset_error import UnsupportedAssetError
+from ...models.professional_account_required_error import (
+    MentionsForbiddenError,
+    parse_mentions_forbidden,
+)
 from ...types import UNSET, Response, Unset
 
 
@@ -56,7 +59,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
     if response.status_code == 200:
         response_200 = RedditRawMentionsResponse.from_dict(response.json())
 
@@ -68,9 +71,7 @@ def _parse_response(
         return response_401
 
     if response.status_code == 403:
-        response_403 = HistoricalLimitError.from_dict(response.json())
-
-        return response_403
+        return parse_mentions_forbidden(response.json())
 
     if response.status_code == 404:
         return UnsupportedAssetError.from_dict(response.json())
@@ -116,7 +117,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -135,7 +136,7 @@ def sync_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
     """Raw Mentions
 
      Returns raw mention rows for a specific stock ticker within the live raw-data retention window.
@@ -171,7 +172,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -201,7 +202,7 @@ def sync(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
     """Raw Mentions
 
      Returns raw mention rows for a specific stock ticker within the live raw-data retention window.
@@ -237,7 +238,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse
     """
 
     return sync_detailed(
@@ -262,7 +263,7 @@ async def asyncio_detailed(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]:
     """Raw Mentions
 
      Returns raw mention rows for a specific stock ticker within the live raw-data retention window.
@@ -298,7 +299,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse]
     """
 
     kwargs = _get_kwargs(
@@ -326,7 +327,7 @@ async def asyncio(
     limit: int | Unset = 50,
     offset: int | Unset = 0,
     include_inherited: bool | Unset = False,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse | None:
     """Raw Mentions
 
      Returns raw mention rows for a specific stock ticker within the live raw-data retention window.
@@ -362,7 +363,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | HistoricalLimitError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | RateLimitError | UnsupportedAssetError | RedditRawMentionsResponse
     """
 
     return (
