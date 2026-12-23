@@ -71,3 +71,29 @@ async def test_polymarket_compare_accepts_nullable_score_and_missing_history(asy
         assert "company_name" not in result.stocks[0].to_dict()
         assert result.to_dict()["stocks"][0]["buzz_score"] == buzz_score
         client.close()
+
+
+@pytest.mark.parametrize("async_mode", [False, True])
+@pytest.mark.parametrize(("service", "alias", "key", "asset_type"), [
+    ("news", "PHG.US", "PHIA", "stock"),
+    ("polymarket", "SPY.US", "SPY", "etf"),
+    ("news", "SAP.DE", "SAP", None),
+])
+@respx.mock
+async def test_stock_detail_alias_and_type(async_mode, service, alias, key, asset_type):
+    payload = {"ticker": key, "found": False}
+    if asset_type is not None:
+        payload["type"] = asset_type
+    route = respx.get(f"{BASE_URL}/{service}/stocks/v1/stock/{alias}").respond(200, json=payload)
+
+    async with AdanosClient(api_key="test-key", base_url=BASE_URL) as client:
+        namespace = getattr(client, service)
+        result = await namespace.stock_async(alias) if async_mode else namespace.stock(alias)
+        client.close()
+
+    assert route.called
+    assert result.ticker == key
+    assert result.type == asset_type
+    assert result.to_dict() == payload
+    if asset_type is not None:
+        assert result["type"] == asset_type

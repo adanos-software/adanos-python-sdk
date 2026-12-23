@@ -89,6 +89,9 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503 and response.content:
+        return ErrorResponse.from_dict(response.json())
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:

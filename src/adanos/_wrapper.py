@@ -729,7 +729,7 @@ class _PolymarketNamespace:
     """Access Polymarket sentiment using Instrument Graph company and ETF keys.
 
     Use ``BRK``, ``EWG``, or venue-qualified keys such as ``SAP.DE``.
-    Listing aliases and share classes are not rewritten; find keys with ``search()``."""
+    The API accepts country-qualified listing symbols and returns canonical keys."""
 
     def __init__(self, client: AuthenticatedClient) -> None:
         self._client = client
@@ -896,7 +896,7 @@ class _PolymarketNamespace:
         """Compare multiple stocks side-by-side on Polymarket.
 
         Args:
-            tickers: Instrument Graph keys (max 10), without alias rewriting.
+            tickers: Company or ETF keys, or country-qualified listing symbols (max 10).
             days: Time period (1-90).
         """
         from ._generated.api.polymarket_stocks import compare_polymarket_stocks

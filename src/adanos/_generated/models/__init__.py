@@ -91,6 +91,7 @@ from .polymarket_trending_sector import PolymarketTrendingSector
 from .polymarket_trending_sector_trend import PolymarketTrendingSectorTrend
 from .polymarket_trending_stock import PolymarketTrendingStock
 from .polymarket_trending_stock_trend import PolymarketTrendingStockTrend
+from .professional_account_required_error import ProfessionalAccountRequiredError
 from .rate_limit_error import RateLimitError
 from .rate_limit_error_detail import RateLimitErrorDetail
 from .reddit_market_sentiment_driver import RedditMarketSentimentDriver
@@ -244,6 +245,7 @@ __all__ = (
     "PolymarketTrendingSectorTrend",
     "PolymarketTrendingStock",
     "PolymarketTrendingStockTrend",
+    "ProfessionalAccountRequiredError",
     "RateLimitError",
     "RateLimitErrorDetail",
     "RedditMarketSentimentDriver",
