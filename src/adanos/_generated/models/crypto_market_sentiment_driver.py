@@ -18,13 +18,13 @@ class CryptoMarketSentimentDriver:
     Attributes:
         symbol (str): Crypto symbol
         mentions (int): Reddit mentions in the selected period
-        buzz_score (float): Asset buzz score in the selected period
+        buzz_score (float | None): Asset buzz score in the selected period
         sentiment_score (float | None | Unset): Average sentiment score for this asset
     """
 
     symbol: str
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

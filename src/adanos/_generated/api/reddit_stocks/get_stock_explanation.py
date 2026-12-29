@@ -148,7 +148,7 @@ def sync_detailed(
     - `model`: Which LLM model generated the explanation
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -199,7 +199,7 @@ def sync(
     - `model`: Which LLM model generated the explanation
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -244,7 +244,7 @@ async def asyncio_detailed(
     - `model`: Which LLM model generated the explanation
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -293,7 +293,7 @@ async def asyncio(
     - `model`: Which LLM model generated the explanation
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

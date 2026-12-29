@@ -17,12 +17,12 @@ class XCompareStockItem:
     """Individual stock in X/Twitter comparison.
 
     Attributes:
-        ticker (str): Stock ticker symbol
-        buzz_score (float): Aggregated Buzz Score (0-100) from X mentions
+        ticker (str): Company or ETF key
+        buzz_score (float | None): Aggregated Buzz Score (0-100) from X mentions
         mentions (int): Total tweet mentions
         unique_tweets (int): Number of unique tweets mentioning this ticker (distinct tweet_id)
         total_upvotes (int): Total likes across all tweet mentions
-        company_name (None | str | Unset): Company name from ticker_reference
+        company_name (None | str | Unset): Company name from the Instrument Graph
         trend (None | Unset | XCompareStockItemTrendType0): X activity/attention trend over current 3 UTC days vs
             previous 3 UTC days using mentions, likes, and author breadth. Null when no qualifying X data exists.
         sentiment_score (float | None | Unset): Average sentiment score from tweet analysis (-1 to +1)
@@ -35,7 +35,7 @@ class XCompareStockItem:
     """
 
     ticker: str
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
     unique_tweets: int
     total_upvotes: int

@@ -18,14 +18,14 @@ class NewsSearchSummary:
 
     Attributes:
         mentions (int): News mentions in the selected period
-        buzz_score (float): Buzz score in the selected period
+        buzz_score (float | None): Buzz score in the selected period
         trend (NewsSearchSummaryTrendType0 | None | Unset): News activity/attention trend over current 3 UTC days vs
             previous 3 UTC days using mentions/articles and source breadth; not price trend
         sentiment_score (float | None | Unset): Average sentiment score in the selected period
     """
 
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     trend: NewsSearchSummaryTrendType0 | None | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

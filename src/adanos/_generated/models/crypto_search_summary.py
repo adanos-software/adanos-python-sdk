@@ -18,14 +18,14 @@ class CryptoSearchSummary:
 
     Attributes:
         mentions (int): Mentions in the selected period
-        buzz_score (float): Buzz score in the selected period
+        buzz_score (float | None): Buzz score in the selected period
         trend (CryptoSearchSummaryTrendType0 | None | Unset): Activity/attention trend over current 3 UTC days vs
             previous 3 UTC days, not price trend
         sentiment_score (float | None | Unset): Average sentiment score in the selected period
     """
 
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     trend: CryptoSearchSummaryTrendType0 | None | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

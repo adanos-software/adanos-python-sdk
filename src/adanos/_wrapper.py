@@ -157,7 +157,7 @@ class _RedditNamespace:
         """Get sentiment for a specific stock ticker.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Ticker without a leading ``$``, e.g. ``TSLA``.
             days: Time period (1-90). Free tier limited to 30.
         """
         from ._generated.api.reddit_stocks import get_stock_sentiment
@@ -182,7 +182,7 @@ class _RedditNamespace:
         """Get raw Reddit mention rows for a stock ticker.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Ticker without a leading ``$``, e.g. ``TSLA``.
             days: Time period (1-90). Free tier limited to 30.
             limit: Max results (1-100).
             offset: Pagination offset.
@@ -226,7 +226,7 @@ class _RedditNamespace:
         """Get AI-generated explanation for a stock's trend.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Ticker without a leading ``$``, e.g. ``TSLA``.
         """
         from ._generated.api.reddit_stocks import get_stock_explanation
         return get_stock_explanation.sync(ticker, client=self._client)
@@ -255,7 +255,7 @@ class _RedditNamespace:
         """Compare multiple stocks side-by-side.
 
         Args:
-            tickers: List of ticker symbols (max 10).
+            tickers: Up to 10 distinct ticker symbols, ignoring case.
             days: Time period (1-90).
         """
         from ._generated.api.reddit_stocks import compare_stocks
@@ -430,7 +430,7 @@ class _NewsNamespace:
         )
 
     def stock(self, ticker: str, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Get sentiment for a specific stock ticker from news."""
+        """Look up a company or ETF by key or listing. Read the returned ticker for its canonical key."""
         from ._generated.api.news_stocks import get_news_stock_sentiment
         return get_news_stock_sentiment.sync(
             ticker=ticker,
@@ -451,7 +451,7 @@ class _NewsNamespace:
         """Get raw news mention rows for a stock ticker.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
             days: Time period (1-90). Free tier limited to 30.
             limit: Max results (1-100).
             offset: Pagination offset.
@@ -501,7 +501,7 @@ class _NewsNamespace:
         )
 
     def compare(self, tickers: list[str], *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Compare multiple stocks in news sentiment."""
+        """Compare News keys or listings. Aliases of the same company share one row."""
         from ._generated.api.news_stocks import compare_news_stocks
         return compare_news_stocks.sync(
             client=self._client,
@@ -552,7 +552,10 @@ class _NewsNamespace:
 
 
 class _XNamespace:
-    """Access X/Twitter sentiment endpoints via ``client.x.*``."""
+    """Access X/Twitter sentiment through ``client.x.*``.
+
+    X, News and Polymarket share company and ETF keys. Search for the current
+    ticker before reusing a saved key. Share classes such as ``BRK.B`` return 422."""
 
     def __init__(self, client: AuthenticatedClient) -> None:
         self._client = client
@@ -617,10 +620,10 @@ class _XNamespace:
         return await get_x_trending_countries.asyncio(client=self._client, **_period_kwargs(days, from_, to), limit=limit, offset=offset)
 
     def stock(self, ticker: str, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Get X/Twitter sentiment for a specific stock ticker.
+        """Get X/Twitter sentiment. The returned ticker can differ from the listing you sent.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
             days: Time period (1-90). Free tier limited to 30.
         """
         from ._generated.api.x_twitter_stocks import get_x_stock_sentiment
@@ -635,7 +638,7 @@ class _XNamespace:
         """Get raw X/Twitter mention rows for a stock ticker.
 
         Args:
-            ticker: Stock symbol (e.g. ``"TSLA"``).
+            ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
             days: Time period (1-90). Free tier limited to 30.
             limit: Max results (1-100).
             offset: Pagination offset.
@@ -678,10 +681,10 @@ class _XNamespace:
         return await search_x_stocks.asyncio(client=self._client, q=query, limit=limit)
 
     def compare(self, tickers: list[str], *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Compare multiple stocks side-by-side on X/Twitter.
+        """Compare X stocks. Aliases of the same company share one row.
 
         Args:
-            tickers: List of ticker symbols (max 10).
+            tickers: Up to 10 distinct keys or listings, ignoring case. Aliases count separately.
             days: Time period (1-90).
         """
         from ._generated.api.x_twitter_stocks import compare_x_stocks
@@ -729,7 +732,7 @@ class _PolymarketNamespace:
     """Access Polymarket sentiment using Instrument Graph company and ETF keys.
 
     Use ``BRK``, ``EWG``, or venue-qualified keys such as ``SAP.DE``.
-    The API accepts country-qualified listing symbols and returns canonical keys."""
+    The API accepts listing symbols with or without a country suffix and returns canonical keys."""
 
     def __init__(self, client: AuthenticatedClient) -> None:
         self._client = client
@@ -831,7 +834,7 @@ class _PolymarketNamespace:
         """Get Polymarket sentiment for a specific stock ticker.
 
         Args:
-            ticker: Graph company or ETF key (e.g. ``"BRK"``, ``"EWG"``, ``"SAP.DE"``).
+            ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
             days: Time period (1-90). Free tier limited to 30.
         """
         from ._generated.api.polymarket_stocks import get_polymarket_stock
@@ -848,7 +851,7 @@ class _PolymarketNamespace:
         """Get raw Polymarket mention rows for a stock ticker.
 
         Args:
-            ticker: Graph company or ETF key (e.g. ``"BRK"``, ``"EWG"``, ``"SAP.DE"``).
+            ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
             days: Time period (1-90). Free tier limited to 30.
             limit: Max results (1-100).
             offset: Pagination offset.
@@ -893,10 +896,10 @@ class _PolymarketNamespace:
         return await search_polymarket_stocks.asyncio(client=self._client, q=query, limit=limit)
 
     def compare(self, tickers: list[str], *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Compare multiple stocks side-by-side on Polymarket.
+        """Compare Polymarket stocks. Aliases of the same company share one row.
 
         Args:
-            tickers: Company or ETF keys, or country-qualified listing symbols (max 10).
+            tickers: Up to 10 distinct keys or listings, ignoring case. Aliases count separately.
             days: Time period (1-90).
         """
         from ._generated.api.polymarket_stocks import compare_polymarket_stocks
@@ -1046,7 +1049,7 @@ class _RedditCryptoNamespace:
         """Get raw Reddit mention rows for a crypto token.
 
         Args:
-            symbol: Crypto symbol (e.g. ``"BTC"``).
+            symbol: Crypto symbol without a ``$``, e.g. ``BTC``.
             days: Time period (1-90). Free tier limited to 30.
             limit: Max results (1-100).
             offset: Pagination offset.
@@ -1097,62 +1100,18 @@ class _RedditCryptoNamespace:
         return await search_reddit_crypto.asyncio(client=self._client, q=query, limit=limit)
 
     def compare(self, symbols: list[str], *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
-        """Compare up to 10 crypto tokens side-by-side."""
+        """Compare up to 10 distinct crypto symbols, ignoring case."""
         from ._generated.api.reddit_crypto import compare_reddit_crypto_tokens
-        symbols_csv = ",".join(symbols)
-        try:
-            return compare_reddit_crypto_tokens.sync(
-                client=self._client,
-                symbols=symbols_csv,
-                **_period_kwargs(days, from_, to),
-            )
-        except KeyError as exc:
-            # Compare schema has changed over time (e.g. raw detail-shaped rows vs generated compare rows).
-            # Fall back to raw JSON when generated parsing fails on known drift keys.
-            if str(exc).strip("'") not in {"found", "mentions", "trend_history"}:
-                raise
-            response = self._client.get_httpx_client().request(
-                "get",
-                "/reddit/crypto/v1/compare",
-                params={
-                    "symbols": symbols_csv,
-                    **{
-                        key.rstrip("_"): value
-                        for key, value in _period_kwargs(days, from_, to).items()
-                        if value is not UNSET
-                    },
-                },
-            )
-            response.raise_for_status()
-            return response.json()
+        return compare_reddit_crypto_tokens.sync(
+            client=self._client, symbols=",".join(symbols), **_period_kwargs(days, from_, to),
+        )
 
     async def compare_async(self, symbols: list[str], *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
         """Async variant of :meth:`compare`."""
         from ._generated.api.reddit_crypto import compare_reddit_crypto_tokens
-        symbols_csv = ",".join(symbols)
-        try:
-            return await compare_reddit_crypto_tokens.asyncio(
-                client=self._client,
-                symbols=symbols_csv,
-                **_period_kwargs(days, from_, to),
-            )
-        except KeyError as exc:
-            if str(exc).strip("'") not in {"found", "mentions", "trend_history"}:
-                raise
-            response = await self._client.get_async_httpx_client().request(
-                "get",
-                "/reddit/crypto/v1/compare",
-                params={
-                    "symbols": symbols_csv,
-                    **{
-                        key.rstrip("_"): value
-                        for key, value in _period_kwargs(days, from_, to).items()
-                        if value is not UNSET
-                    },
-                },
-            )
-            response.raise_for_status()
-            return response.json()
+        return await compare_reddit_crypto_tokens.asyncio(
+            client=self._client, symbols=",".join(symbols), **_period_kwargs(days, from_, to),
+        )
 
     def market_sentiment(self, *, days: Optional[int] = None, from_: Optional[str] = None, to: Optional[str] = None) -> Any:
         """Get the service-level Reddit Crypto market sentiment snapshot."""

@@ -54,9 +54,11 @@ def _parse_response(
     | None
 ):
     if response.status_code == 200:
-        response_200 = CryptoCompareResponse.from_dict(response.json())
-
-        return response_200
+        data = response.json()
+        # Older servers returned token detail rows. Keep the original payload in that case.
+        if any("mentions" not in row or ("found" in row and "trend_history" not in row) for row in data["tokens"]):
+            return data
+        return CryptoCompareResponse.from_dict(data)
 
     if response.status_code == 400:
         response_400 = CompareLimitError.from_dict(response.json())
@@ -146,7 +148,7 @@ def sync_detailed(
      Compares up to 10 crypto symbols over the selected period using unified Reddit sentiment metrics.
 
     Args:
-        symbols (str): Comma-separated symbols (e.g., BTC,ETH,SOL)
+        symbols (str): Up to 10 distinct symbols without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -194,7 +196,7 @@ def sync(
      Compares up to 10 crypto symbols over the selected period using unified Reddit sentiment metrics.
 
     Args:
-        symbols (str): Comma-separated symbols (e.g., BTC,ETH,SOL)
+        symbols (str): Up to 10 distinct symbols without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -236,7 +238,7 @@ async def asyncio_detailed(
      Compares up to 10 crypto symbols over the selected period using unified Reddit sentiment metrics.
 
     Args:
-        symbols (str): Comma-separated symbols (e.g., BTC,ETH,SOL)
+        symbols (str): Up to 10 distinct symbols without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -282,7 +284,7 @@ async def asyncio(
      Compares up to 10 crypto symbols over the selected period using unified Reddit sentiment metrics.
 
     Args:
-        symbols (str): Comma-separated symbols (e.g., BTC,ETH,SOL)
+        symbols (str): Up to 10 distinct symbols without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.

@@ -17,7 +17,7 @@ class XTrendingCountry:
     """Trending country with aggregated buzz metrics from X/Twitter.
 
     Attributes:
-        buzz_score (float): Aggregated Buzz Score (0-100) from X mentions
+        buzz_score (float | None): Aggregated Buzz Score (0-100) from X mentions
         trend (XTrendingCountryTrend): Multi-factor activity trend using rolling 24h windows. Activity score = 60%
             mentions_ratio + 25% upvotes_ratio + 15% authors_ratio. rising: >1.10 (+10%), falling: <0.90 (-10%), stable:
             0.90-1.10.
@@ -32,7 +32,7 @@ class XTrendingCountry:
         total_upvotes (int | None | Unset): Total likes across all mentions
     """
 
-    buzz_score: float
+    buzz_score: float | None
     trend: XTrendingCountryTrend
     mentions: int
     unique_tickers: int

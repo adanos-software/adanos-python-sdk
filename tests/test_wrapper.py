@@ -1157,13 +1157,12 @@ class TestXExplain:
         assert result.explanation == EXPLAIN_RESPONSE["explanation"]
 
     @respx.mock
-    def test_explain_encodes_ticker_path(self, client):
-        route = respx.get(f"{BASE_URL}/x/stocks/v1/stock/%24GME/explain").mock(
-            return_value=httpx.Response(200, json={**EXPLAIN_RESPONSE, "ticker": "GME"})
-        )
+    def test_explain_keeps_the_cashtag_validation_error(self, client):
+        payload = {"detail": [{"loc": ["path", "ticker"], "msg": "Invalid ticker", "type": "string_pattern_mismatch"}]}
+        route = respx.get(f"{BASE_URL}/x/stocks/v1/stock/%24GME/explain").respond(422, json=payload)
         result = client.x.explain("$GME")
-        assert route.called
-        assert result.ticker == "GME"
+        assert route.calls[0].request.url.raw_path == b"/x/stocks/v1/stock/%24GME/explain"
+        assert result.to_dict() == payload
 
     @respx.mock
     def test_explain_accepts_empty_503_response(self, client):
@@ -1862,7 +1861,7 @@ class TestCryptoNamespace:
             )
         )
         result = client.crypto.compare(["BTC", "ETH"], days=7)
-        assert route.called
+        assert route.call_count == 1
         assert request_params(route)["symbols"] == "BTC,ETH"
         assert isinstance(result, dict)
         assert result["tokens"][0]["symbol"] == "BTC"

@@ -96,6 +96,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -131,7 +136,7 @@ def sync_detailed(
     Use `/stock/{ticker}` when you need daily trend and top-tweet context for one symbol.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): UTC calendar days including the current UTC day so far (1-30 free,
@@ -177,7 +182,7 @@ def sync(
     Use `/stock/{ticker}` when you need daily trend and top-tweet context for one symbol.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): UTC calendar days including the current UTC day so far (1-30 free,
@@ -218,7 +223,7 @@ async def asyncio_detailed(
     Use `/stock/{ticker}` when you need daily trend and top-tweet context for one symbol.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): UTC calendar days including the current UTC day so far (1-30 free,
@@ -262,7 +267,7 @@ async def asyncio(
     Use `/stock/{ticker}` when you need daily trend and top-tweet context for one symbol.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): UTC calendar days including the current UTC day so far (1-30 free,

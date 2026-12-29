@@ -21,12 +21,12 @@ class NewsMarketSentimentResponse:
     """Service-level News market sentiment across all tracked stocks.
 
     Attributes:
-        buzz_score (float): Service-wide News heat score relative to the service's trailing 90-day baseline. Around 50 =
-            normal coverage heat, higher values = hotter-than-usual coverage.
-        mentions (int): News mentions across the selected period
+        buzz_score (float | None): Market Buzz relative to the preceding 90 UTC days. For periods ending today,
+            the score estimates the rest of the day from comparable weekdays or weekend days.
+        mentions (int): Number of mentions of all stocks in the period.
         unique_articles (int): Best-effort distinct article count across the selected period
         source_count (int): Distinct news sources contributing in the selected period
-        active_tickers (int): Number of tickers with news activity in the selected period
+        active_tickers (int): Number of tickers with mentions in the period.
         positive_count (int): Positive news mention count
         negative_count (int): Negative news mention count
         neutral_count (int): Neutral news mention count
@@ -35,14 +35,13 @@ class NewsMarketSentimentResponse:
         trend (NewsMarketSentimentResponseTrendType0 | None | Unset): Service-level News activity trend over current 3
             UTC days vs previous 3 UTC days using mentions/articles and source breadth
         sentiment_score (float | None | Unset): Service-wide average news sentiment score
-        trend_history (list[float] | Unset): Daily service-wide buzz scores (oldest→newest) using the same relative
-            baseline calibration. Length = max(effective_days, 7), where effective_days reflects any platform availability
-            clamp.
+        trend_history (list[float] | Unset): Daily Market Buzz, oldest first, ending on the last UTC day of the
+            period. At least seven values when populated. Can be empty without activity.
         drivers (list[NewsMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-level
             reading
     """
 
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
     unique_articles: int
     source_count: int

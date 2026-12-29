@@ -150,19 +150,7 @@ def sync_detailed(
 
      Returns stocks with highest buzz on X/Twitter, ranked by buzz score.
 
-    **Buzz score** (V5.4) combines:
-    - Mention volume (from tweets)
-    - Sentiment score
-    - Engagement (likes)
-    - Author diversity (HHI-based)
-    - Trend direction (rising/falling/stable)
-
-    **Trend calculation** uses a multi-factor weighted activity score:
-    - **60% Rank**: Grok ranking change (lower rank = better)
-    - **25% Upvotes**: Engagement quality signal
-    - **15% Author diversity**: Discussion breadth indicator
-
-    Activity score > 1.10 = rising, < 0.90 = falling, else stable.
+    Buzz measures attention independently of sentiment.
 
     **History**: Each stock includes `trend_history` - daily buzz scores (oldest→newest).
     Minimum 7 days. Missing days are filled with 0.0.
@@ -224,19 +212,7 @@ def sync(
 
      Returns stocks with highest buzz on X/Twitter, ranked by buzz score.
 
-    **Buzz score** (V5.4) combines:
-    - Mention volume (from tweets)
-    - Sentiment score
-    - Engagement (likes)
-    - Author diversity (HHI-based)
-    - Trend direction (rising/falling/stable)
-
-    **Trend calculation** uses a multi-factor weighted activity score:
-    - **60% Rank**: Grok ranking change (lower rank = better)
-    - **25% Upvotes**: Engagement quality signal
-    - **15% Author diversity**: Discussion breadth indicator
-
-    Activity score > 1.10 = rising, < 0.90 = falling, else stable.
+    Buzz measures attention independently of sentiment.
 
     **History**: Each stock includes `trend_history` - daily buzz scores (oldest→newest).
     Minimum 7 days. Missing days are filled with 0.0.
@@ -288,19 +264,7 @@ async def asyncio_detailed(
 
      Returns stocks with highest buzz on X/Twitter, ranked by buzz score.
 
-    **Buzz score** (V5.4) combines:
-    - Mention volume (from tweets)
-    - Sentiment score
-    - Engagement (likes)
-    - Author diversity (HHI-based)
-    - Trend direction (rising/falling/stable)
-
-    **Trend calculation** uses a multi-factor weighted activity score:
-    - **60% Rank**: Grok ranking change (lower rank = better)
-    - **25% Upvotes**: Engagement quality signal
-    - **15% Author diversity**: Discussion breadth indicator
-
-    Activity score > 1.10 = rising, < 0.90 = falling, else stable.
+    Buzz measures attention independently of sentiment.
 
     **History**: Each stock includes `trend_history` - daily buzz scores (oldest→newest).
     Minimum 7 days. Missing days are filled with 0.0.
@@ -360,19 +324,7 @@ async def asyncio(
 
      Returns stocks with highest buzz on X/Twitter, ranked by buzz score.
 
-    **Buzz score** (V5.4) combines:
-    - Mention volume (from tweets)
-    - Sentiment score
-    - Engagement (likes)
-    - Author diversity (HHI-based)
-    - Trend direction (rising/falling/stable)
-
-    **Trend calculation** uses a multi-factor weighted activity score:
-    - **60% Rank**: Grok ranking change (lower rank = better)
-    - **25% Upvotes**: Engagement quality signal
-    - **15% Author diversity**: Discussion breadth indicator
-
-    Activity score > 1.10 = rising, < 0.90 = falling, else stable.
+    Buzz measures attention independently of sentiment.
 
     **History**: Each stock includes `trend_history` - daily buzz scores (oldest→newest).
     Minimum 7 days. Missing days are filled with 0.0.

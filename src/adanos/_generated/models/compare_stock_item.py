@@ -15,13 +15,11 @@ T = TypeVar("T", bound="CompareStockItem")
 class CompareStockItem:
     """Individual stock in comparison.
 
-    Shared between Reddit and X compare endpoints.
-
     Attributes:
         ticker (str): Stock ticker symbol
-        buzz_score (float): Buzz Score (0-100). Asymptotic scaling above 50.
+        buzz_score (float | None): Buzz Score (0-100). Asymptotic scaling above 50.
         mentions (int): Total mentions in period
-        trend_history (list[float]): Daily buzz history (minimum 7 values, oldest to newest)
+        trend_history (list[float]): Daily Buzz scores, oldest first. Empty when omitted.
         company_name (None | str | Unset): Company name from ticker_reference
         trend (None | str | Unset): Trend direction for the selected period
         unique_posts (int | None | Unset): Distinct Reddit post count
@@ -34,9 +32,9 @@ class CompareStockItem:
     """
 
     ticker: str
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
-    trend_history: list[float]
+    trend_history: list[float] = _attrs_field(factory=list)
     company_name: None | str | Unset = UNSET
     trend: None | str | Unset = UNSET
     unique_posts: int | None | Unset = UNSET
@@ -144,7 +142,7 @@ class CompareStockItem:
         ticker = d.pop("ticker")
         buzz_score = d.pop("buzz_score")
         mentions = d.pop("mentions")
-        trend_history = cast(list[float], d.pop("trend_history"))
+        trend_history = cast(list[float], d.pop("trend_history", []))
 
         def _parse_company_name(data: object) -> None | str | Unset:
             if data is None:

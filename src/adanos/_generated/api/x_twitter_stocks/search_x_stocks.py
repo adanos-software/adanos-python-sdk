@@ -86,6 +86,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -113,12 +118,10 @@ def sync_detailed(
 
      Search for stocks by ticker symbol, company name, or alias in the X/Twitter universe.
 
-    Results prioritize match relevance first (exact ticker matches, then prefixes, then name/alias
-    matches)
-    and include a compact API-managed recent `summary` block.
+    Search includes former symbols. The current holder of a symbol comes first.
 
     Args:
-        q (str): Search query (minimum 2 non-$ characters after trimming).
+        q (str): Search text (1 to 100 characters). One character matches exact symbols.
         limit (int | Unset): Maximum number of results to return Default: 20.
 
     Raises:
@@ -151,12 +154,10 @@ def sync(
 
      Search for stocks by ticker symbol, company name, or alias in the X/Twitter universe.
 
-    Results prioritize match relevance first (exact ticker matches, then prefixes, then name/alias
-    matches)
-    and include a compact API-managed recent `summary` block.
+    Search includes former symbols. The current holder of a symbol comes first.
 
     Args:
-        q (str): Search query (minimum 2 non-$ characters after trimming).
+        q (str): Search text (1 to 100 characters). One character matches exact symbols.
         limit (int | Unset): Maximum number of results to return Default: 20.
 
     Raises:
@@ -184,12 +185,10 @@ async def asyncio_detailed(
 
      Search for stocks by ticker symbol, company name, or alias in the X/Twitter universe.
 
-    Results prioritize match relevance first (exact ticker matches, then prefixes, then name/alias
-    matches)
-    and include a compact API-managed recent `summary` block.
+    Search includes former symbols. The current holder of a symbol comes first.
 
     Args:
-        q (str): Search query (minimum 2 non-$ characters after trimming).
+        q (str): Search text (1 to 100 characters). One character matches exact symbols.
         limit (int | Unset): Maximum number of results to return Default: 20.
 
     Raises:
@@ -220,12 +219,10 @@ async def asyncio(
 
      Search for stocks by ticker symbol, company name, or alias in the X/Twitter universe.
 
-    Results prioritize match relevance first (exact ticker matches, then prefixes, then name/alias
-    matches)
-    and include a compact API-managed recent `summary` block.
+    Search includes former symbols. The current holder of a symbol comes first.
 
     Args:
-        q (str): Search query (minimum 2 non-$ characters after trimming).
+        q (str): Search text (1 to 100 characters). One character matches exact symbols.
         limit (int | Unset): Maximum number of results to return Default: 20.
 
     Raises:

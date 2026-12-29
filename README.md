@@ -2,9 +2,9 @@
 
 [![PyPI version](https://img.shields.io/pypi/v/adanos.svg)](https://pypi.org/project/adanos/)
 
-`adanos` is the public Python SDK for the [Adanos Market Sentiment API](https://api.adanos.com/docs).
+`adanos` is the public Python SDK for the [Adanos Market Sentiment API](https://adanos.com/docs).
 
-This SDK supports API `1.58.2`.
+This SDK supports API `1.60.1`.
 
 It gives you typed access to:
 - Reddit stock sentiment
@@ -17,7 +17,7 @@ It gives you typed access to:
 Links:
 - Source: https://github.com/adanos-software/adanos-python-sdk
 - PyPI: https://pypi.org/project/adanos/
-- API docs: https://api.adanos.com/docs
+- API docs: https://adanos.com/docs
 - Homepage: https://adanos.com
 
 Package and import:
@@ -62,15 +62,24 @@ tokens = client.crypto.trending_subreddit_tokens(
 # Both calls also have _async variants.
 ```
 
-## API 1.58.2 compatibility
+## API 1.60.1 compatibility
 
-News and Polymarket accept country-qualified listing symbols such as `SAP.DE` on detail, compare, and search. Use the canonical key in the response's `ticker` field for follow-up requests. Stock detail also returns `type` (`stock` or `etf`). Find replacement keys for retired suffixes with search. See the [country suffix list](https://adanos.com/ticker-database/country-suffixes/).
+X, News and Polymarket now use the same ticker for a company. A listing such as `GOOG` can return `GOOGL`. Use the response's `ticker` for later requests. Search also finds former symbols such as `BK` for `BNY` and lists the current holder first. News and Polymarket stock details also include `type` (`stock` or `etf`).
+
+- Use `BRK` for Berkshire on these three services. Share classes such as `BRK.B` return HTTP 422. Reddit Stocks still accepts share classes.
+- Listings work with or without a [country suffix](https://adanos.com/ticker-database/country-suffixes/), for example `SAP.DE`. Unknown or ambiguous symbols return 404 on detail and mentions. A temporary lookup failure returns 503.
+- Compare allows ten distinct spellings, ignoring case. `GOOG` and `goog` count once. `GOOG` and `GOOGL` count twice and share one result. Match rows by ticker.
+- Send `TSLA` or `BTC` without a `$`. The SDK passes symbols through. A `$` anywhere in a ticker or token path returns 422. Compare gives that entry a zero-activity row. Search still ignores `$`.
+
+If you stored X tickers before API 1.60, search by company name to refresh them. For example, Airbus now uses `AIR.PA`. Refresh saved X history after the recount. Market Buzz now estimates the rest of the current UTC day from comparable weekdays or weekend days.
+
+Check `buzz_score` for `None` before doing arithmetic. A score of zero is a value. Comparison rows can omit `trend_history`. Crypto comparisons also accept older token detail rows and return the original dictionary for that format.
 
 ## API 1.57.0 behavior
 
 API 1.57.0 reports Buzz independently of sentiment. Compare Buzz within the same API version. Stored daily values can still use the earlier formula. Trending without qualifying rows returns an empty list. A null sentiment score or share means the API has no rating for that result. News can also return null scores and labels for individual mentions. Health counters can be null. X exposes `unique_authors` on trending, detail and compare. On Reddit Crypto `/market-sentiment`, read `active_symbols` for the number of active symbols. The deprecated `active_tickers` alias stays in the response with the same value.
 
-Search accepts 1 to 100 characters and matches single characters against exact symbols only. The maximum pagination offset is 2,147,483,647. Raw mentions return HTTP 404 for unsupported Reddit or X assets. For temporary lookup failures, handle HTTP 503. The generated detailed response exposes the HTTP status code. News and Polymarket Compare return a zero-activity row for an invalid entry and accept cashtags.
+Search accepts 1 to 100 characters and matches single characters against exact symbols only. The maximum pagination offset is 2,147,483,647. Raw mentions return HTTP 404 for unsupported Reddit or X assets. For temporary lookup failures, handle HTTP 503. The generated detailed response exposes the HTTP status code.
 
 ## What You Can Do
 
@@ -173,7 +182,7 @@ health = client.polymarket.health()
 
 Polymarket history starts on `2025-10-11`. Earlier requested windows return an availability error.
 
-Polymarket uses Instrument Graph keys in API `1.55.0`: stocks, ADRs, and share classes of one company share a key; ETFs keep their own keys. Use `BRK`, `BNY`, or `EWG`, and keep venue suffixes returned by Search, such as `SAP.DE`. Find replacement keys with Search. For example, `BK` is now `BNY` and `DAX` is `EWG`. Stock detail and raw mentions return `404` for unknown keys and `503` when identity lookup is unavailable. On detail and raw mentions, share classes such as `BRK.B` or `BRK-B`, cashtags, and unknown suffixes return `422`. Compare normalizes cashtags and keeps unknown keys as zero-activity rows without a company name. A `null` compare `buzz_score` means unavailable data, not zero; `trend_history` can be absent. Raw `strike_price` is `null` for company-value or reported-figure thresholds, such as market capitalization or capex.
+Polymarket keeps separate keys for ETFs. A `null` comparison score means the score is unavailable. Raw `strike_price` is `null` for company-value or reported-figure thresholds, such as market capitalization or capex.
 
 Polymarket semantics:
 - `buzz_score` is activity-first and optimized for current market attention
@@ -223,7 +232,7 @@ Reddit crypto `total_upvotes` and mention `upvotes` are signed Reddit scores and
 | `mentions(ticker, from_, to, days, limit, offset, include_inherited)` | Raw Reddit mention rows |
 | `explain(ticker)` | AI-generated trend explanation |
 | `search(query, limit)` | Search stocks by name or ticker with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare up to 10 stocks |
+| `compare(tickers, from_, to, days)` | Compare up to 10 distinct ticker spellings |
 | `market_sentiment(from_, to, days)` | Service-level Reddit market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
@@ -241,7 +250,7 @@ Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for rep
 | `mentions(ticker, from_, to, days, limit, offset)` | Raw news mention rows |
 | `explain(ticker)` | AI-generated explanation from news context |
 | `search(query, limit)` | Search stocks in the news dataset with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare up to 10 stocks in news |
+| `compare(tickers, from_, to, days)` | Compare up to 10 distinct ticker spellings in news |
 | `market_sentiment(from_, to, days)` | Service-level News market sentiment snapshot |
 | `stats()` | News dataset statistics |
 | `health()` | Public news service health |
@@ -359,17 +368,18 @@ with AdanosClient(api_key="sk_live_...") as client:
 ## Errors and Responses
 
 - Most SDK methods return typed models from the generated OpenAPI client
-- `market_sentiment()` methods return the live JSON payload directly so the new endpoint family is available before the next full generated refresh
-- Documented API errors are returned as typed error models, not raised. Check the result before you read its fields:
+- Check for a typed error before reading the result. For example, a failed X lookup can return `ErrorResponse` and an unsupported ticker can return `UnsupportedAssetError`.
 
 ```python
 from adanos import AdanosClient
-from adanos._generated.models import ErrorResponse
+from adanos._generated.models import XStockDetailResponse
 
-result = AdanosClient(api_key="sk_live_...").reddit.stock("TSLA")
-if isinstance(result, ErrorResponse):
-    raise SystemExit(f"Adanos API error: {result.detail}")
-print(result.buzz_score)
+with AdanosClient(api_key="sk_live_...") as client:
+    result = client.x.stock("GOOG")
+    if isinstance(result, XStockDetailResponse):
+        print(result.ticker, result.buzz_score)
+    else:
+        print("Could not retrieve stock data")
 ```
 
 - Undocumented statuses raise `UnexpectedStatus`

@@ -18,13 +18,13 @@ class RedditMarketSentimentDriver:
     Attributes:
         ticker (str): Stock ticker symbol
         mentions (int): Explicit mentions in the selected period
-        buzz_score (float): Asset buzz score in the selected period
+        buzz_score (float | None): Asset buzz score in the selected period
         sentiment_score (float | None | Unset): Average sentiment score for this asset in the selected period
     """
 
     ticker: str
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

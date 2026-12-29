@@ -16,15 +16,15 @@ class XMarketSentimentDriver:
     """Top asset contributing to the service-level X market sentiment.
 
     Attributes:
-        ticker (str): Stock ticker symbol
+        ticker (str): Company or ETF key
         mentions (int): Tweet mentions in the selected period
-        buzz_score (float): Asset buzz score in the selected period
+        buzz_score (float | None): Asset buzz score in the selected period
         sentiment_score (float | None | Unset): Average tweet sentiment score for this asset
     """
 
     ticker: str
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)
 

@@ -21,14 +21,15 @@ class XMarketSentimentResponse:
     """Service-level X/Twitter market sentiment across all tracked stocks.
 
     Attributes:
-        buzz_score (float): Service-wide X/Twitter heat score relative to the service's trailing 90-day baseline. Around
-            50 = normal activity, higher values = hotter-than-usual X activity.
-        mentions (int): Tweet mentions across the selected period
-        unique_tweets (int): Best-effort distinct tweet count across the selected period
-        unique_authors (int): Best-effort distinct author breadth across the selected period; falls back to a
-            conservative floor when hybrid historical rollups are incomplete
-        total_upvotes (int): Total likes across the selected period
-        active_tickers (int): Number of tickers with X activity in the selected period
+        buzz_score (float | None): Market Buzz relative to the preceding 90 UTC days. For periods ending today,
+            the score estimates the rest of the day from comparable weekdays or weekend days.
+        mentions (int): Number of mentions in the period. A tweet counts once per stock it mentions.
+        unique_tweets (int): Number of distinct tweets in the period. Each tweet counts once in the whole
+            period.
+        unique_authors (int): Number of distinct authors in the period. An author counts once in the whole
+            period, not once per UTC day.
+        total_upvotes (int): Sum of the likes of the tweets. A tweet counts once per stock it mentions.
+        active_tickers (int): Number of tickers with mentions in the period.
         positive_count (int): Positive tweet count across the selected period
         negative_count (int): Negative tweet count across the selected period
         neutral_count (int): Neutral tweet count across the selected period
@@ -37,14 +38,13 @@ class XMarketSentimentResponse:
         trend (None | Unset | XMarketSentimentResponseTrendType0): Service-level X activity trend over current 3 UTC
             days vs previous 3 UTC days using mentions, likes, and author breadth
         sentiment_score (float | None | Unset): Service-wide average tweet sentiment score
-        trend_history (list[float] | Unset): Daily service-wide buzz scores (oldest→newest) using the same relative
-            baseline calibration. Length = max(effective_days, 7), where effective_days reflects any platform availability
-            clamp.
+        trend_history (list[float] | Unset): Daily Market Buzz, oldest first, ending on the last UTC day of the
+            period. At least seven values when populated. Can be empty without activity.
         drivers (list[XMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-level
             reading
     """
 
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
     unique_tweets: int
     unique_authors: int
