@@ -17,7 +17,7 @@ class PolymarketTrendingCountry:
     """Trending country on Polymarket.
 
     Attributes:
-        buzz_score (float): Aggregated buzz score
+        buzz_score (float | None): Aggregated buzz score
         trend (PolymarketTrendingCountryTrend): Aggregated UTC-day trend vs previous UTC day
         trade_count (int): Total trade count in period
         market_count (int): Total distinct active markets in dimension
@@ -33,7 +33,7 @@ class PolymarketTrendingCountry:
         sentiment_score (float | None | Unset): Weighted implied sentiment
     """
 
-    buzz_score: float
+    buzz_score: float | None
     trend: PolymarketTrendingCountryTrend
     trade_count: int
     market_count: int

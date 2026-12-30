@@ -21,13 +21,16 @@ class RedditMarketSentimentResponse:
     """Service-level Reddit market sentiment across all tracked stocks.
 
     Attributes:
-        buzz_score (float): Service-wide Reddit heat score relative to the service's trailing 90-day baseline. Around 50
-            = normal activity, higher values = hotter-than-usual service activity.
-        mentions (int): Total Reddit mentions across the selected period, including inherited thread-context mentions
-        unique_posts (int): Best-effort unique Reddit post count across the selected period
-        subreddit_count (int): Distinct subreddits contributing in the selected period
-        total_upvotes (int): Total upvotes across explicit mentions in the selected period
-        active_tickers (int): Number of tickers with qualifying explicit Reddit activity in the selected period
+        buzz_score (float | None): Market Buzz relative to the preceding 90 UTC days. For periods ending today,
+            the score estimates the rest of the day from comparable weekdays or weekend days.
+        mentions (int): Number of Reddit mentions in the period, inherited thread-context mentions included.
+        unique_posts (int): Number of distinct Reddit posts in the period. A post and its comments count once in
+            the whole period, not once per UTC day.
+        subreddit_count (int): Number of distinct subreddits with mentions in the period. Each subreddit counts
+            once across all days.
+        total_upvotes (int): Sum of the Reddit scores of the mentions in the period, upvotes minus downvotes.
+        active_tickers (int): Number of distinct stock tickers with at least one mention across the whole
+            period.
         positive_count (int): Positive mention count across all qualifying mentions in the selected period
         negative_count (int): Negative mention count across all qualifying mentions in the selected period
         neutral_count (int): Neutral mention count across all qualifying mentions in the selected period
@@ -37,14 +40,13 @@ class RedditMarketSentimentResponse:
             3 UTC days vs previous 3 UTC days using mentions, upvotes, and subreddit breadth
         sentiment_score (float | None | Unset): Service-wide average sentiment score across all qualifying mentions in
             the selected period
-        trend_history (list[float] | Unset): Daily service-wide buzz scores (oldest→newest) using the same relative
-            baseline calibration. Length = max(effective_days, 7), where effective_days reflects any platform availability
-            clamp.
+        trend_history (list[float] | Unset): Daily Market Buzz, oldest first, ending on the last UTC day of the
+            period. At least seven values when populated. Can be empty without activity.
         drivers (list[RedditMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-level
             reading
     """
 
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
     unique_posts: int
     subreddit_count: int

@@ -21,8 +21,8 @@ class PolymarketMarketSentimentResponse:
     """Service-level Polymarket market sentiment across all tracked stocks.
 
     Attributes:
-        buzz_score (float | None): Service-wide Polymarket heat score relative to the service's trailing 90-day
-            baseline. Around 50 = normal activity, higher values = hotter-than-usual Polymarket activity.
+        buzz_score (float | None): Market Buzz relative to the preceding 90 UTC days. For periods ending today,
+            the score estimates the rest of the day from comparable weekdays or weekend days.
         trade_count (int): Service-wide trade count in the selected period
         market_count (int): Sum of ticker-level catalog lifetime-overlap market counts in the selected UTC window; not a
             cross-ticker global condition-id union
@@ -31,7 +31,8 @@ class PolymarketMarketSentimentResponse:
         unique_traders (int | None | Unset): Exact service-wide observed participant/proxy-wallet union in the selected
             period; null when retained wallet-level trades do not fully cover the requested window
         total_liquidity (float): Windowed aggregated liquidity signal in USD over the selected period
-        active_tickers (int): Number of tickers with market activity in the selected period
+        active_tickers (int): Number of distinct stocks with a trade or an open market in the period. An open
+            market counts even without a trade or a known price direction.
         positive_count (int): Deprecated. Outcome-aware bullish market count retained for v1 compatibility; prefer
             bullish_pct with trade_count and market_count for public analysis.
         negative_count (int): Deprecated. Outcome-aware bearish market count retained for v1 compatibility; prefer
@@ -44,9 +45,8 @@ class PolymarketMarketSentimentResponse:
             previous 3 UTC days using trades, volume, market breadth and liquidity; not price movement. Null when the
             selected window has no measurable Polymarket heat. For `from`/`to`, anchors at `to` (or now when `to` is today).
         sentiment_score (float | None | Unset): Service-wide weighted orderbook-aware implied sentiment score
-        trend_history (list[float] | Unset): Daily service-wide buzz scores (oldest→newest) using the same relative
-            baseline calibration. Length = max(requested_days, 7) for successful requests; windows before platform
-            availability return HTTP 422.
+        trend_history (list[float] | Unset): Daily Market Buzz, oldest first, ending on the last UTC day of the
+            period. At least seven values when populated. Can be empty without activity.
         drivers (list[PolymarketMarketSentimentDriver] | Unset): Top assets by current buzz_score driving the service-
             level reading
     """

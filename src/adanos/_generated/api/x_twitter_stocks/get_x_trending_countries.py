@@ -138,14 +138,9 @@ def sync_detailed(
 
      Returns countries with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per country from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per country from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in country
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per country by mention count.
 
@@ -201,14 +196,9 @@ def sync(
 
      Returns countries with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per country from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per country from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in country
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per country by mention count.
 
@@ -254,14 +244,9 @@ async def asyncio_detailed(
 
      Returns countries with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per country from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per country from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in country
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per country by mention count.
 
@@ -315,14 +300,9 @@ async def asyncio(
 
      Returns countries with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per country from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per country from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in country
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per country by mention count.
 

@@ -136,7 +136,7 @@ def sync_detailed(
      Compare sentiment metrics for up to 10 stocks side by side.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct tickers without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -184,7 +184,7 @@ def sync(
      Compare sentiment metrics for up to 10 stocks side by side.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct tickers without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -221,7 +221,7 @@ async def asyncio_detailed(
      Compare sentiment metrics for up to 10 stocks side by side.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct tickers without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -267,7 +267,7 @@ async def asyncio(
      Compare sentiment metrics for up to 10 stocks side by side.
 
     Args:
-        tickers (str): Comma-separated list of ticker symbols (e.g., TSLA,NVDA,AMD)
+        tickers (str): Up to 10 distinct tickers without a $, ignoring case.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.

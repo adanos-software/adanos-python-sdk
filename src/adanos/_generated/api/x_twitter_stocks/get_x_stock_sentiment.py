@@ -147,20 +147,11 @@ def sync_detailed(
 ]:
     """Get X/Twitter data for a specific stock
 
-     Returns detailed X/Twitter data for a specific ticker.
-
-    **Response includes:**
-    - `buzz_score`: V5.4 score from tweet data (mentions, sentiment, likes, diversity)
-    - `mentions`: Canonical number of tweet mentions within period (`total_mentions` remains as a legacy alias)
-    - `sentiment_score`: Average sentiment from tweet analysis (-1 to +1)
-    - `positive_count`, `negative_count`, `neutral_count`: Sentiment breakdown
-    - `total_upvotes`: Total likes across tweet mentions
-    - `daily_trend`: Daily data with mentions, canonical `sentiment_score` and `buzz_score`
-
-    Returns 404 when ticker data is not available in the requested window.
+    The response ticker is the canonical company or ETF key. A supported key with no
+    activity returns 200. Unknown or ambiguous symbols return 404.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, $AAPL)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Days of history to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -205,20 +196,11 @@ def sync(
 ):
     """Get X/Twitter data for a specific stock
 
-     Returns detailed X/Twitter data for a specific ticker.
-
-    **Response includes:**
-    - `buzz_score`: V5.4 score from tweet data (mentions, sentiment, likes, diversity)
-    - `mentions`: Canonical number of tweet mentions within period (`total_mentions` remains as a legacy alias)
-    - `sentiment_score`: Average sentiment from tweet analysis (-1 to +1)
-    - `positive_count`, `negative_count`, `neutral_count`: Sentiment breakdown
-    - `total_upvotes`: Total likes across tweet mentions
-    - `daily_trend`: Daily data with mentions, canonical `sentiment_score` and `buzz_score`
-
-    Returns 404 when ticker data is not available in the requested window.
+    The response ticker is the canonical company or ETF key. A supported key with no
+    activity returns 200. Unknown or ambiguous symbols return 404.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, $AAPL)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Days of history to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -257,20 +239,11 @@ async def asyncio_detailed(
 ]:
     """Get X/Twitter data for a specific stock
 
-     Returns detailed X/Twitter data for a specific ticker.
-
-    **Response includes:**
-    - `buzz_score`: V5.4 score from tweet data (mentions, sentiment, likes, diversity)
-    - `mentions`: Canonical number of tweet mentions within period (`total_mentions` remains as a legacy alias)
-    - `sentiment_score`: Average sentiment from tweet analysis (-1 to +1)
-    - `positive_count`, `negative_count`, `neutral_count`: Sentiment breakdown
-    - `total_upvotes`: Total likes across tweet mentions
-    - `daily_trend`: Daily data with mentions, canonical `sentiment_score` and `buzz_score`
-
-    Returns 404 when ticker data is not available in the requested window.
+    The response ticker is the canonical company or ETF key. A supported key with no
+    activity returns 200. Unknown or ambiguous symbols return 404.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, $AAPL)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Days of history to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -313,20 +286,11 @@ async def asyncio(
 ):
     """Get X/Twitter data for a specific stock
 
-     Returns detailed X/Twitter data for a specific ticker.
-
-    **Response includes:**
-    - `buzz_score`: V5.4 score from tweet data (mentions, sentiment, likes, diversity)
-    - `mentions`: Canonical number of tweet mentions within period (`total_mentions` remains as a legacy alias)
-    - `sentiment_score`: Average sentiment from tweet analysis (-1 to +1)
-    - `positive_count`, `negative_count`, `neutral_count`: Sentiment breakdown
-    - `total_upvotes`: Total likes across tweet mentions
-    - `daily_trend`: Daily data with mentions, canonical `sentiment_score` and `buzz_score`
-
-    Returns 404 when ticker data is not available in the requested window.
+    The response ticker is the canonical company or ETF key. A supported key with no
+    activity returns 200. Unknown or ambiguous symbols return 404.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, $AAPL)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Days of history to analyze (1-30 free, 1-90 paid) Default: 7.

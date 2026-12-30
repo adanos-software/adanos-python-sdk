@@ -18,14 +18,14 @@ class PolymarketSearchSummary:
 
     Attributes:
         trade_count (int): Trade count in the selected period
-        buzz_score (float): Buzz score in the selected period
+        buzz_score (float | None): Buzz score in the selected period
         trend (None | PolymarketSearchSummaryTrendType0 | Unset): Polymarket flow trend over current 3 UTC days vs
             previous 3 UTC days using trades, volume, market breadth, traders, and liquidity
         sentiment_score (float | None | Unset): Implied sentiment in the selected period
     """
 
     trade_count: int
-    buzz_score: float
+    buzz_score: float | None
     trend: None | PolymarketSearchSummaryTrendType0 | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

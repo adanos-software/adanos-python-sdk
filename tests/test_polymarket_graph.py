@@ -1,4 +1,4 @@
-"""API 1.55 Polymarket contracts through the public sync and async clients."""
+"""Stock listing contracts through the public sync and async clients."""
 
 import pytest
 import httpx
@@ -16,7 +16,7 @@ BASE_URL = "https://api.example.test"
 @pytest.mark.parametrize(
     ("ticker", "status", "payload", "model"),
     [
-        ("BK", 404, {"detail": {"error_code": "unsupported_ticker", "message": "Unsupported ticker BK."}}, UnsupportedAssetError),
+        ("PTY", 404, {"detail": {"error_code": "unsupported_ticker", "message": "Unsupported ticker PTY."}}, UnsupportedAssetError),
         ("AAPL", 503, {"detail": "Polymarket identity lookup unavailable"}, ErrorResponse),
         ("BRK.B", 422, {"detail": [{"loc": ["path", "ticker"], "msg": "Invalid Graph key", "type": "string_pattern_mismatch"}]}, HTTPValidationError),
         ("BRK-B", 422, {"detail": [{"loc": ["path", "ticker"], "msg": "Invalid Graph key", "type": "string_pattern_mismatch"}]}, HTTPValidationError),
@@ -57,15 +57,15 @@ async def test_polymarket_graph_keys_reach_mentions_unchanged(async_mode, ticker
 @pytest.mark.parametrize("buzz_score", [None, 0.0])
 @respx.mock
 async def test_polymarket_compare_accepts_nullable_score_and_missing_history(async_mode, buzz_score):
-    row = {"ticker": "BK", "buzz_score": buzz_score, "trade_count": 0, "market_count": 0,
+    row = {"ticker": "PTY", "buzz_score": buzz_score, "trade_count": 0, "market_count": 0,
            "current_market_count": 0, "total_liquidity": 0.0}
     route = respx.get(f"{BASE_URL}/polymarket/stocks/v1/compare").mock(
         return_value=httpx.Response(200, json={"period_days": 7, "stocks": [row]})
     )
     async with AdanosClient(api_key="test-key", base_url=BASE_URL) as client:
-        tickers = ["BNY", "SAP.DE", "BK"]
+        tickers = ["BNY", "SAP.DE", "PTY"]
         result = await client.polymarket.compare_async(tickers) if async_mode else client.polymarket.compare(tickers)
-        assert route.calls[0].request.url.params["tickers"] == "BNY,SAP.DE,BK"
+        assert route.calls[0].request.url.params["tickers"] == "BNY,SAP.DE,PTY"
         assert result.stocks[0].buzz_score == buzz_score
         assert result.stocks[0].trend_history == []
         assert "company_name" not in result.stocks[0].to_dict()

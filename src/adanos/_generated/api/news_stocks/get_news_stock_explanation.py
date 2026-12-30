@@ -134,7 +134,7 @@ def sync_detailed(
      Generate or return a cached explanation for why a stock is trending in the news dataset.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -173,7 +173,7 @@ def sync(
      Generate or return a cached explanation for why a stock is trending in the news dataset.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -206,7 +206,7 @@ async def asyncio_detailed(
      Generate or return a cached explanation for why a stock is trending in the news dataset.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.
@@ -243,7 +243,7 @@ async def asyncio(
      Generate or return a cached explanation for why a stock is trending in the news dataset.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
 
     Raises:
         errors.UnexpectedStatus: If the server returns an undocumented status code and Client.raise_on_unexpected_status is True.

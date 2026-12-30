@@ -160,7 +160,7 @@ def sync_detailed(
     - `buy_trades` and `sell_trades` are activity counters, not bullish/bearish sentiment
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -226,7 +226,7 @@ def sync(
     - `buy_trades` and `sell_trades` are activity counters, not bullish/bearish sentiment
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -289,7 +289,7 @@ async def asyncio_detailed(
     - `buy_trades` and `sell_trades` are activity counters, not bullish/bearish sentiment
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -353,7 +353,7 @@ async def asyncio(
     - `buy_trades` and `sell_trades` are activity counters, not bullish/bearish sentiment
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention

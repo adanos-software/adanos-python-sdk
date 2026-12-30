@@ -16,10 +16,10 @@ class NewsCompareStockItem:
     """Individual stock in news comparison."""
 
     ticker: str
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
     source_count: int
-    trend_history: list[float]
+    trend_history: list[float] = _attrs_field(factory=list)
     company_name: None | str | Unset = UNSET
     trend: None | str | Unset = UNSET
     sentiment_score: float | None | Unset = UNSET
@@ -88,7 +88,7 @@ class NewsCompareStockItem:
             buzz_score=d.pop("buzz_score"),
             mentions=d.pop("mentions"),
             source_count=d.pop("source_count"),
-            trend_history=cast(list[float], d.pop("trend_history")),
+            trend_history=cast(list[float], d.pop("trend_history", [])),
             company_name=_parse_company_name(d.pop("company_name", UNSET)),
             trend=_parse_string(d.pop("trend", UNSET)),
             sentiment_score=_parse_float(d.pop("sentiment_score", UNSET)),

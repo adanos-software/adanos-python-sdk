@@ -1,4 +1,8 @@
-"""Contains shared errors types that can be raised from API functions"""
+"""Shared error types and parsing for API functions."""
+
+import httpx
+
+from .models.error_response import ErrorResponse
 
 
 class UnexpectedStatus(Exception):
@@ -11,6 +15,17 @@ class UnexpectedStatus(Exception):
         super().__init__(
             f"Unexpected status code: {status_code}\n\nResponse content:\n{content.decode(errors='ignore')}"
         )
+
+
+def parse_service_error(response: httpx.Response) -> ErrorResponse | None:
+    """Let the existing unexpected-status handling deal with non-API gateway responses."""
+    try:
+        data = response.json()
+    except ValueError:
+        return None
+    if isinstance(data, dict) and isinstance(data.get("detail"), str):
+        return ErrorResponse.from_dict(data)
+    return None
 
 
 __all__ = ["UnexpectedStatus"]

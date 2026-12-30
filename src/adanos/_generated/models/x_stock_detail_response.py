@@ -25,10 +25,10 @@ class XStockDetailResponse:
     V5.4: All metrics now available from real tweet data (x_mentions table).
 
         Attributes:
-            ticker (str): Stock ticker symbol
-            company_name (None | str | Unset): Company name from ticker_reference
+            ticker (str): Company or ETF key
+            company_name (None | str | Unset): Company name from the Instrument Graph
             found (bool | Unset): Whether ticker was found in X trending Default: True.
-            buzz_score (float | None | Unset): V5.4 buzz score from real tweet data (null if not found)
+            buzz_score (float | None | Unset): Attention score for the period, if available
             mentions (int | None | Unset): Canonical total tweet mentions within period
             sentiment_score (float | None | Unset): Average sentiment score from tweet analysis (-1 to +1)
             positive_count (int | None | Unset): Bullish tweet mentions

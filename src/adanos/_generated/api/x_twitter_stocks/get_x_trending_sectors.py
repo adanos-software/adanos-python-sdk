@@ -138,14 +138,9 @@ def sync_detailed(
 
      Returns sectors with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per sector from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per sector from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in sector
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per sector by mention count.
 
@@ -201,14 +196,9 @@ def sync(
 
      Returns sectors with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per sector from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per sector from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in sector
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per sector by mention count.
 
@@ -254,14 +244,9 @@ async def asyncio_detailed(
 
      Returns sectors with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per sector from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per sector from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in sector
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per sector by mention count.
 
@@ -315,14 +300,9 @@ async def asyncio(
 
      Returns sectors with highest aggregated buzz on X/Twitter, ranked by buzz score.
 
-    **Aggregation**: Combines all tweet mentions per sector from ticker_reference.
+    **Aggregation**: Combines all tweet mentions per sector from the Instrument Graph.
 
-    **Buzz score** (V5.4) combines:
-    - Total mention volume across all tickers in sector
-    - Weighted average sentiment
-    - Total engagement (likes)
-    - Author diversity
-    - Trend direction (rising/falling/stable)
+    Buzz measures attention independently of sentiment.
 
     **Includes top 5 tickers** per sector by mention count.
 

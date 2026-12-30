@@ -150,7 +150,7 @@ def sync_detailed(
      Get detailed Polymarket metrics for a ticker.
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -198,7 +198,7 @@ def sync(
      Get detailed Polymarket metrics for a ticker.
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -240,7 +240,7 @@ async def asyncio_detailed(
      Get detailed Polymarket metrics for a ticker.
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -286,7 +286,7 @@ async def asyncio(
      Get detailed Polymarket metrics for a ticker.
 
     Args:
-        ticker (str): Instrument Graph company or ETF key (e.g., BRK, EWG, SAP.DE)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.

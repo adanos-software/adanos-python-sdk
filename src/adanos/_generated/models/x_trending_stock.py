@@ -20,14 +20,12 @@ class XTrendingStock:
     diversity rewards discussion spread across many accounts.
 
         Attributes:
-            ticker (str): Stock ticker symbol
-            buzz_score (float | None): V5.5 buzz score from real tweet data. Components: mentions (20), sentiment (20),
-                quality (10), author diversity (14, HHI-based when author_distribution is available, else scaled
-                unique_authors), trend (-10 to +20). Asymptotic scaling caps at 100.
+            ticker (str): Company or ETF key
+            buzz_score (float | None): Attention score from 0 to 100, if available.
             trend (XTrendingStockTrend): Activity momentum over the current 3 UTC days vs previous 3 UTC days, not price
                 movement or Grok rank movement.
             mentions (int): Number of tweet mentions from x_mentions table
-            company_name (None | str | Unset): Company name from ticker_reference
+            company_name (None | str | Unset): Company name from the Instrument Graph
             sentiment_score (float | None | Unset): Average sentiment score from tweet analysis (-1 to +1)
             bullish_pct (int | None | Unset): Percentage of bullish tweet mentions
             bearish_pct (int | None | Unset): Percentage of bearish tweet mentions

@@ -150,7 +150,7 @@ def sync_detailed(
      Returns detailed sentiment, buzz score, and daily trend data for a single crypto symbol.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -198,7 +198,7 @@ def sync(
      Returns detailed sentiment, buzz score, and daily trend data for a single crypto symbol.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -240,7 +240,7 @@ async def asyncio_detailed(
      Returns detailed sentiment, buzz score, and daily trend data for a single crypto symbol.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -286,7 +286,7 @@ async def asyncio(
      Returns detailed sentiment, buzz score, and daily trend data for a single crypto symbol.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.

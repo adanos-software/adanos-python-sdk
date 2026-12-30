@@ -103,6 +103,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -147,7 +152,7 @@ def sync_detailed(
      Return the detailed news sentiment report for one stock ticker.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -195,7 +200,7 @@ def sync(
      Return the detailed news sentiment report for one stock ticker.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -237,7 +242,7 @@ async def asyncio_detailed(
      Return the detailed news sentiment report for one stock ticker.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -283,7 +288,7 @@ async def asyncio(
      Return the detailed news sentiment report for one stock ticker.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.

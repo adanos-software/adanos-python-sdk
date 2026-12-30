@@ -18,14 +18,14 @@ class XSearchSummary:
 
     Attributes:
         mentions (int): Tweet mentions in the selected period
-        buzz_score (float): Buzz score in the selected period
+        buzz_score (float | None): Buzz score in the selected period
         trend (None | Unset | XSearchSummaryTrendType0): X activity/attention trend over current 3 UTC days vs previous
             3 UTC days using mentions, likes, and author breadth; not price trend
         sentiment_score (float | None | Unset): Average sentiment score in the selected period
     """
 
     mentions: int
-    buzz_score: float
+    buzz_score: float | None
     trend: None | Unset | XSearchSummaryTrendType0 = UNSET
     sentiment_score: float | None | Unset = UNSET
     additional_properties: dict[str, Any] = _attrs_field(init=False, factory=dict)

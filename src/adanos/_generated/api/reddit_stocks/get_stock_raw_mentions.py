@@ -156,7 +156,7 @@ def sync_detailed(
     - empty result sets return `200` with `results=[]`
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -222,7 +222,7 @@ def sync(
     - empty result sets return `200` with `results=[]`
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -283,7 +283,7 @@ async def asyncio_detailed(
     - empty result sets return `200` with `results=[]`
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -347,7 +347,7 @@ async def asyncio(
     - empty result sets return `200` with `results=[]`
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention

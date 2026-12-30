@@ -102,6 +102,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -146,7 +151,7 @@ def sync_detailed(
      Compare up to 10 stocks side-by-side.
 
     Args:
-        tickers (str): Comma-separated Instrument Graph keys (max 10); aliases are not rewritten
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -194,7 +199,7 @@ def sync(
      Compare up to 10 stocks side-by-side.
 
     Args:
-        tickers (str): Comma-separated Instrument Graph keys (max 10); aliases are not rewritten
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -236,7 +241,7 @@ async def asyncio_detailed(
      Compare up to 10 stocks side-by-side.
 
     Args:
-        tickers (str): Comma-separated Instrument Graph keys (max 10); aliases are not rewritten
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.
@@ -282,7 +287,7 @@ async def asyncio(
      Compare up to 10 stocks side-by-side.
 
     Args:
-        tickers (str): Comma-separated Instrument Graph keys (max 10); aliases are not rewritten
+        tickers (str): Up to 10 distinct keys or listings, ignoring case. GOOG and GOOGL count twice and share a row.
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days (1-30 free, 1-90 paid) Default: 7.

@@ -15,6 +15,7 @@ from ...models.professional_account_required_error import (
     MentionsForbiddenError,
     parse_mentions_forbidden,
 )
+from ...models.unsupported_asset_error import UnsupportedAssetError
 from ...types import UNSET, Response, Unset
 
 
@@ -55,7 +56,7 @@ def _get_kwargs(
 
 def _parse_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError | None:
     if response.status_code == 200:
         response_200 = NewsRawMentionsResponse.from_dict(response.json())
 
@@ -68,6 +69,9 @@ def _parse_response(
 
     if response.status_code == 403:
         return parse_mentions_forbidden(response.json())
+
+    if response.status_code == 404:
+        return UnsupportedAssetError.from_dict(response.json())
 
     if response.status_code == 422:
 
@@ -99,6 +103,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -107,7 +116,7 @@ def _parse_response(
 
 def _build_response(
     *, client: AuthenticatedClient | Client, response: httpx.Response
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError]:
     return Response(
         status_code=HTTPStatus(response.status_code),
         content=response.content,
@@ -125,7 +134,7 @@ def sync_detailed(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError]:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -137,7 +146,7 @@ def sync_detailed(
     instead.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -151,7 +160,7 @@ def sync_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -179,7 +188,7 @@ def sync(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError | None:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -191,7 +200,7 @@ def sync(
     instead.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -205,7 +214,7 @@ def sync(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError
     """
 
     return sync_detailed(
@@ -228,7 +237,7 @@ async def asyncio_detailed(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]:
+) -> Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError]:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -240,7 +249,7 @@ async def asyncio_detailed(
     instead.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -254,7 +263,7 @@ async def asyncio_detailed(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError]
+        Response[ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError]
     """
 
     kwargs = _get_kwargs(
@@ -280,7 +289,7 @@ async def asyncio(
     to: str | Unset = UNSET,
     limit: int | Unset = 50,
     offset: int | Unset = 0,
-) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | None:
+) -> ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError | None:
     """Raw Mentions
 
      Return the stored raw news mention rows for one stock ticker.
@@ -292,7 +301,7 @@ async def asyncio(
     instead.
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, BRK.A, $GME)
+        ticker (str): Company or ETF key or listing symbol without a $ (e.g. BRK, GOOG, SAP.DE).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -306,7 +315,7 @@ async def asyncio(
         httpx.TimeoutException: If the request takes longer than Client.timeout.
 
     Returns:
-        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError
+        ErrorResponse | HTTPValidationError | InvalidPeriodError | MentionsForbiddenError | NewsRawMentionsResponse | RateLimitError | UnsupportedAssetError
     """
 
     return (

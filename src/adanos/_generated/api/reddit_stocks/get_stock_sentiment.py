@@ -147,7 +147,7 @@ def sync_detailed(
     - Top subreddits by mention count
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -202,7 +202,7 @@ def sync(
     - Top subreddits by mention count
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -246,7 +246,7 @@ async def asyncio_detailed(
     - Top subreddits by mention count
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.
@@ -299,7 +299,7 @@ async def asyncio(
     - Top subreddits by mention count
 
     Args:
-        ticker (str): Stock ticker symbol (e.g., TSLA, aapl, $GME)
+        ticker (str): Reddit ticker without a $ (e.g. TSLA or BRK.A).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Time period in days to analyze (1-30 free, 1-90 paid) Default: 7.

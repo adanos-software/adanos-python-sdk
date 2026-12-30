@@ -18,7 +18,7 @@ class XRawMentionsResponse:
     """Paginated raw tweet mentions for a single stock ticker.
 
     Attributes:
-        ticker (str): Stock ticker symbol
+        ticker (str): Company or ETF key
         period_days (int): Lookback window used for the query
         count (int): Total number of matching results before limit and offset are applied; only the requested page is
             returned

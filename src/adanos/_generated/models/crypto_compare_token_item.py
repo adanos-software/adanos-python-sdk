@@ -16,9 +16,9 @@ class CryptoCompareTokenItem:
     """Individual crypto token in a compare response."""
 
     symbol: str
-    buzz_score: float
+    buzz_score: float | None
     mentions: int
-    trend_history: list[float]
+    trend_history: list[float] = _attrs_field(factory=list)
     name: None | str | Unset = UNSET
     trend: None | str | Unset = UNSET
     unique_posts: int | None | Unset = UNSET
@@ -94,7 +94,7 @@ class CryptoCompareTokenItem:
             symbol=d.pop("symbol"),
             buzz_score=d.pop("buzz_score"),
             mentions=d.pop("mentions"),
-            trend_history=cast(list[float], d.pop("trend_history")),
+            trend_history=cast(list[float], d.pop("trend_history", [])),
             name=_parse_name(d.pop("name", UNSET)),
             trend=_parse_string(d.pop("trend", UNSET)),
             unique_posts=_parse_int(d.pop("unique_posts", UNSET)),

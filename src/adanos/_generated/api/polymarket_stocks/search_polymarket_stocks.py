@@ -89,6 +89,11 @@ def _parse_response(
 
         return response_429
 
+    if response.status_code == 503:
+        error = errors.parse_service_error(response)
+        if error is not None:
+            return error
+
     if client.raise_on_unexpected_status:
         raise errors.UnexpectedStatus(response.status_code, response.content)
     else:
@@ -126,7 +131,7 @@ def sync_detailed(
 ]:
     """Search stocks on Polymarket
 
-     Search ticker_reference and enrich with Polymarket trade-count stats.
+     Search company and ETF keys, including former symbols. Current holders come first.
 
     Args:
         q (str): Search query
@@ -167,7 +172,7 @@ def sync(
 ):
     """Search stocks on Polymarket
 
-     Search ticker_reference and enrich with Polymarket trade-count stats.
+     Search company and ETF keys, including former symbols. Current holders come first.
 
     Args:
         q (str): Search query
@@ -202,7 +207,7 @@ async def asyncio_detailed(
 ]:
     """Search stocks on Polymarket
 
-     Search ticker_reference and enrich with Polymarket trade-count stats.
+     Search company and ETF keys, including former symbols. Current holders come first.
 
     Args:
         q (str): Search query
@@ -241,7 +246,7 @@ async def asyncio(
 ):
     """Search stocks on Polymarket
 
-     Search ticker_reference and enrich with Polymarket trade-count stats.
+     Search company and ETF keys, including former symbols. Current holders come first.
 
     Args:
         q (str): Search query

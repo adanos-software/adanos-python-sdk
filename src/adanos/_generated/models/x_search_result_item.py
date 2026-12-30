@@ -20,7 +20,7 @@ class XSearchResultItem:
     """Individual X/Twitter search result item.
 
     Attributes:
-        ticker (str): Stock ticker symbol
+        ticker (str): Company or ETF key
         name (str): Company name
         summary (XSearchSummary): Compact recent-period summary attached to X search results.
         type_ (None | str | Unset): Asset type (Stock, ETF, etc.)

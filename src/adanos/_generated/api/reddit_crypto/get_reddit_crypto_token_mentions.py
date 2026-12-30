@@ -150,7 +150,7 @@ def sync_detailed(
     semantics instead.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -210,7 +210,7 @@ def sync(
     semantics instead.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -265,7 +265,7 @@ async def asyncio_detailed(
     semantics instead.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention
@@ -323,7 +323,7 @@ async def asyncio(
     semantics instead.
 
     Args:
-        symbol (str): Crypto symbol (e.g., BTC, $ETH, SOL)
+        symbol (str): Crypto symbol without a $ (e.g. BTC, ETH or SOL).
         from_ (str | Unset): Inclusive UTC start date (`YYYY-MM-DD`).
         to (str | Unset): Inclusive UTC end date (`YYYY-MM-DD`).
         days (int | Unset): Raw mention lookback window in days within the live raw-data retention

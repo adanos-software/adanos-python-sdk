@@ -18,7 +18,7 @@ class PolymarketTrendingStock:
 
     Attributes:
         ticker (str): Stock ticker symbol
-        buzz_score (float): Buzz score (0-100)
+        buzz_score (float | None): Buzz score (0-100)
         trend (PolymarketTrendingStockTrend): UTC-day activity trend vs previous UTC day
         trade_count (int): Trade count in selected period
         market_count (int): Number of active markets for ticker
@@ -33,7 +33,7 @@ class PolymarketTrendingStock:
     """
 
     ticker: str
-    buzz_score: float
+    buzz_score: float | None
     trend: PolymarketTrendingStockTrend
     trade_count: int
     market_count: int
