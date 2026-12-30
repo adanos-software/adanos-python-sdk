@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import warnings
 from typing import Any, Optional
 
 from ._generated.client import AuthenticatedClient
@@ -39,6 +40,12 @@ def _resolve_polymarket_type(type: Optional[str]) -> Any:
 
 
 def _period_kwargs(days: Optional[int], from_: Optional[str], to: Optional[str]) -> dict[str, Any]:
+    if days is not None:
+        warnings.warn(
+            "days is deprecated and works until Adanos API 2.0.0. Use from_ and to instead.",
+            DeprecationWarning,
+            stacklevel=3,
+        )
     return {
         "days": days if days is not None else UNSET,
         "from_": from_ if from_ is not None else UNSET,
@@ -65,7 +72,7 @@ class _RedditNamespace:
         """Get trending stocks on Reddit.
 
         Args:
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
             type: Filter by ``"stock"``, ``"etf"``, or ``None`` for all.
@@ -158,7 +165,7 @@ class _RedditNamespace:
 
         Args:
             ticker: Ticker without a leading ``$``, e.g. ``TSLA``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.reddit_stocks import get_stock_sentiment
         return get_stock_sentiment.sync(ticker, client=self._client, **_period_kwargs(days, from_, to))
@@ -183,7 +190,7 @@ class _RedditNamespace:
 
         Args:
             ticker: Ticker without a leading ``$``, e.g. ``TSLA``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
             include_inherited: Whether to include inherited thread context mentions.
@@ -256,7 +263,7 @@ class _RedditNamespace:
 
         Args:
             tickers: Up to 10 distinct ticker symbols, ignoring case.
-            days: Time period (1-90).
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.reddit_stocks import compare_stocks
         return compare_stocks.sync(client=self._client, tickers=",".join(tickers), **_period_kwargs(days, from_, to))
@@ -452,7 +459,7 @@ class _NewsNamespace:
 
         Args:
             ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
         """
@@ -573,7 +580,7 @@ class _XNamespace:
         """Get trending stocks on X/Twitter.
 
         Args:
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
             type: Filter by ``"stock"``, ``"etf"``, or ``None`` for all.
@@ -624,7 +631,7 @@ class _XNamespace:
 
         Args:
             ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.x_twitter_stocks import get_x_stock_sentiment
         return get_x_stock_sentiment.sync(ticker, client=self._client, **_period_kwargs(days, from_, to))
@@ -639,7 +646,7 @@ class _XNamespace:
 
         Args:
             ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
         """
@@ -685,7 +692,7 @@ class _XNamespace:
 
         Args:
             tickers: Up to 10 distinct keys or listings, ignoring case. Aliases count separately.
-            days: Time period (1-90).
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.x_twitter_stocks import compare_x_stocks
         return compare_x_stocks.sync(client=self._client, tickers=",".join(tickers), **_period_kwargs(days, from_, to))
@@ -750,7 +757,7 @@ class _PolymarketNamespace:
         """Get trending stocks on Polymarket.
 
         Args:
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
             type: Filter by ``"stock"``, ``"etf"``, ``"all"``, or ``None``.
@@ -835,7 +842,7 @@ class _PolymarketNamespace:
 
         Args:
             ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.polymarket_stocks import get_polymarket_stock
 
@@ -852,7 +859,7 @@ class _PolymarketNamespace:
 
         Args:
             ticker: Company or ETF key or listing, e.g. ``BRK``, ``GOOG`` or ``SAP.DE``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
         """
@@ -900,7 +907,7 @@ class _PolymarketNamespace:
 
         Args:
             tickers: Up to 10 distinct keys or listings, ignoring case. Aliases count separately.
-            days: Time period (1-90).
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
         """
         from ._generated.api.polymarket_stocks import compare_polymarket_stocks
 
@@ -1050,7 +1057,7 @@ class _RedditCryptoNamespace:
 
         Args:
             symbol: Crypto symbol without a ``$``, e.g. ``BTC``.
-            days: Time period (1-90). Free tier limited to 30.
+            days: Deprecated, works until API 2.0.0. Use ``from_`` and ``to``.
             limit: Max results (1-100).
             offset: Pagination offset.
             include_inherited: Whether to include inherited thread context mentions.

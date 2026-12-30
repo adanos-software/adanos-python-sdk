@@ -1938,3 +1938,23 @@ class TestStatsAndHealth:
         assert crypto_route.called
         assert x_route.called
         assert polymarket_route.called
+
+
+@respx.mock
+def test_days_is_deprecated_but_still_sent(client):
+    route = respx.get(f"{BASE_URL}/reddit/stocks/v1/trending").mock(return_value=httpx.Response(200, json=[]))
+
+    with pytest.warns(DeprecationWarning, match="Use from_ and to") as caught:
+        client.reddit.trending(days=7)
+
+    assert caught[0].filename == __file__
+    assert request_params(route)["days"] == "7"
+
+
+@respx.mock
+def test_dates_do_not_warn(client, recwarn):
+    respx.get(f"{BASE_URL}/reddit/stocks/v1/trending").mock(return_value=httpx.Response(200, json=[]))
+
+    client.reddit.trending(from_="2026-12-01", to="2026-12-07")
+
+    assert not [w for w in recwarn if w.category is DeprecationWarning]
