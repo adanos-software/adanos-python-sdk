@@ -7,6 +7,18 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+## [2.10.1] - 2026-12-30
+
+### Fixed
+
+- Sync and async comparisons on News, Reddit Stocks and Reddit Crypto accept rows without `trend_history`. Typed rows default to an empty history. Older Crypto responses keep their original dictionary without a second request.
+- X, News and Polymarket search and comparison calls return `ErrorResponse` for documented HTTP 503 lookup failures. News mentions return `UnsupportedAssetError` for an unsupported ticker.
+- Buzz score annotations now allow `None` when the API has no score. Zero remains a valid score.
+
+### API 1.60.1
+
+- X now resolves listing aliases like News and Polymarket. A request for `GOOG` can return `GOOGL`. Use the returned `ticker` for follow-up calls.
+
 ## [2.10.0] - 2026-12-22
 
 - Expose `type` on News and Polymarket stock detail in both sync and async clients.
