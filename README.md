@@ -225,33 +225,33 @@ Reddit crypto `total_upvotes` and mention `upvotes` are signed Reddit scores and
 
 | Method | Description |
 |--------|-------------|
-| `trending(from_, to, days, limit, offset, type)` | Trending stocks by buzz score |
-| `trending_sectors(from_, to, days, limit, offset)` | Trending sectors |
-| `trending_countries(from_, to, days, limit, offset)` | Trending countries |
-| `stock(ticker, from_, to, days)` | Detailed sentiment for a ticker |
-| `mentions(ticker, from_, to, days, limit, offset, include_inherited)` | Raw Reddit mention rows |
+| `trending(from_, to, limit, offset, type)` | Trending stocks by buzz score |
+| `trending_sectors(from_, to, limit, offset)` | Trending sectors |
+| `trending_countries(from_, to, limit, offset)` | Trending countries |
+| `stock(ticker, from_, to)` | Detailed sentiment for a ticker |
+| `mentions(ticker, from_, to, limit, offset, include_inherited)` | Raw Reddit mention rows |
 | `explain(ticker)` | AI-generated trend explanation |
 | `search(query, limit)` | Search stocks by name or ticker with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare up to 10 distinct ticker spellings |
-| `market_sentiment(from_, to, days)` | Service-level Reddit market sentiment snapshot |
+| `compare(tickers, from_, to)` | Compare up to 10 distinct ticker spellings |
+| `market_sentiment(from_, to)` | Service-level Reddit market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
 
-Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for reproducible windows. The SDK serializes `from_` as query parameter `from`. `days` remains available as a legacy v1-compatible shorthand. The API returns `422` if `from`, `to`, and `days` are all sent together. Responses keep `period_days`; retain requested dates client-side if you need them later. Search endpoints are the exception: they accept only `limit` and use the API-managed recent summary window.
+Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for reproducible windows. The SDK serializes `from_` as query parameter `from`. `days` is deprecated: it works until API 2.0.0 and raises a `DeprecationWarning`. Do not send it together with `from_`. Responses keep `period_days`; retain requested dates client-side if you need them later. Search endpoints are the exception: they accept only `limit` and use the API-managed recent summary window.
 
 ### `client.news.*`
 
 | Method | Description |
 |--------|-------------|
-| `trending(from_, to, days, limit, offset, type, source)` | Trending stocks from news |
-| `trending_sectors(from_, to, days, limit, offset, source)` | Trending sectors from news |
-| `trending_countries(from_, to, days, limit, offset, source)` | Trending countries from news |
-| `stock(ticker, from_, to, days)` | Detailed news sentiment for a ticker |
-| `mentions(ticker, from_, to, days, limit, offset)` | Raw news mention rows |
+| `trending(from_, to, limit, offset, type, source)` | Trending stocks from news |
+| `trending_sectors(from_, to, limit, offset, source)` | Trending sectors from news |
+| `trending_countries(from_, to, limit, offset, source)` | Trending countries from news |
+| `stock(ticker, from_, to)` | Detailed news sentiment for a ticker |
+| `mentions(ticker, from_, to, limit, offset)` | Raw news mention rows |
 | `explain(ticker)` | AI-generated explanation from news context |
 | `search(query, limit)` | Search stocks in the news dataset with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare up to 10 distinct ticker spellings in news |
-| `market_sentiment(from_, to, days)` | Service-level News market sentiment snapshot |
+| `compare(tickers, from_, to)` | Compare up to 10 distinct ticker spellings in news |
+| `market_sentiment(from_, to)` | Service-level News market sentiment snapshot |
 | `stats()` | News dataset statistics |
 | `health()` | Public news service health |
 
@@ -259,15 +259,15 @@ Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for rep
 
 | Method | Description |
 |--------|-------------|
-| `trending(from_, to, days, limit, offset, type)` | Trending stocks on X/Twitter |
-| `trending_sectors(from_, to, days, limit, offset)` | Trending sectors |
-| `trending_countries(from_, to, days, limit, offset)` | Trending countries |
-| `stock(ticker, from_, to, days)` | Detailed X/Twitter sentiment |
-| `mentions(ticker, from_, to, days, limit, offset)` | Raw X/Twitter mention rows |
+| `trending(from_, to, limit, offset, type)` | Trending stocks on X/Twitter |
+| `trending_sectors(from_, to, limit, offset)` | Trending sectors |
+| `trending_countries(from_, to, limit, offset)` | Trending countries |
+| `stock(ticker, from_, to)` | Detailed X/Twitter sentiment |
+| `mentions(ticker, from_, to, limit, offset)` | Raw X/Twitter mention rows |
 | `explain(ticker)` | AI-generated explanation from X/Twitter context |
 | `search(query, limit)` | Search stocks with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare stocks |
-| `market_sentiment(from_, to, days)` | Service-level X/Twitter market sentiment snapshot |
+| `compare(tickers, from_, to)` | Compare stocks |
+| `market_sentiment(from_, to)` | Service-level X/Twitter market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
 
@@ -275,14 +275,14 @@ Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for rep
 
 | Method | Description |
 |--------|-------------|
-| `trending(from_, to, days, limit, offset, type)` | Trending stocks on Polymarket with activity-first buzz and windowed liquidity |
-| `trending_sectors(from_, to, days, limit, offset)` | Trending sectors |
-| `trending_countries(from_, to, days, limit, offset)` | Trending countries |
-| `stock(ticker, from_, to, days)` | Detailed Polymarket activity, sentiment, and relevance-sorted market questions |
-| `mentions(ticker, from_, to, days, limit, offset)` | Raw Polymarket market snapshots |
+| `trending(from_, to, limit, offset, type)` | Trending stocks on Polymarket with activity-first buzz and windowed liquidity |
+| `trending_sectors(from_, to, limit, offset)` | Trending sectors |
+| `trending_countries(from_, to, limit, offset)` | Trending countries |
+| `stock(ticker, from_, to)` | Detailed Polymarket activity, sentiment, and relevance-sorted market questions |
+| `mentions(ticker, from_, to, limit, offset)` | Raw Polymarket market snapshots |
 | `search(query, limit)` | Search stocks with an API-managed recent summary block |
-| `compare(tickers, from_, to, days)` | Compare stocks with windowed Polymarket activity signals |
-| `market_sentiment(from_, to, days)` | Service-level Polymarket market sentiment snapshot |
+| `compare(tickers, from_, to)` | Compare stocks with windowed Polymarket activity signals |
+| `market_sentiment(from_, to)` | Service-level Polymarket market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
 
@@ -290,12 +290,12 @@ Period options: use `from_` and `to` as `YYYY-MM-DD` inclusive UTC dates for rep
 
 | Method | Description |
 |--------|-------------|
-| `trending(from_, to, days, limit, offset)` | Trending Reddit crypto tokens |
-| `token(symbol, from_, to, days)` | Detailed token sentiment and buzz |
-| `mentions(symbol, from_, to, days, limit, offset, include_inherited)` | Raw Reddit crypto mention rows |
+| `trending(from_, to, limit, offset)` | Trending Reddit crypto tokens |
+| `token(symbol, from_, to)` | Detailed token sentiment and buzz |
+| `mentions(symbol, from_, to, limit, offset, include_inherited)` | Raw Reddit crypto mention rows |
 | `search(query, limit)` | Search tokens by symbol or name with an API-managed recent summary block |
-| `compare(symbols, from_, to, days)` | Compare multiple tokens |
-| `market_sentiment(from_, to, days)` | Service-level Reddit Crypto market sentiment snapshot |
+| `compare(symbols, from_, to)` | Compare multiple tokens |
+| `market_sentiment(from_, to)` | Service-level Reddit Crypto market sentiment snapshot |
 | `stats()` | Dataset statistics |
 | `health()` | Public service health |
 
